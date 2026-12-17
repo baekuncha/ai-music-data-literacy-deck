@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 음악 거부감의 진짜 원인과 해법 — 인간 무대 편승에서 독립 페르소나로</title>
+  <title>대중은 ‘좋으면 그만’, 왜 악플은 터질까? — Soft Pop Music Zine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
       --stage-scale: 1;
 
-      --bg-light: #FFFFFF;
-      --card-light: #F5F5F7;
-      --ink-primary: #1D1D1F;
-      --ink-muted: #86868B;
-      --soft-gray: #D2D2D7;
-      --dark-slate: #3A3A3C;
-      --apple-blue: #0071E3;
-      --soft-blue: #66A9EE;
+      --cream-bg: #FFFBF2;
+      --ink: #2D2624;
+      --taupe: #7A6F6B;
+      --white: #FFFFFF;
 
-      --bg-dark: #0A0A0C;
-      --card-dark: #141416;
-      --border-dark: rgba(255, 255, 255, 0.08);
-      --ink-dark: #F5F5F7;
-      --ink-dark-muted: #A1A1A6;
-      --blue-dark: #2997FF;
+      --sky: #4FA3FF;
+      --sky-soft: #E8F3FF;
+      --mint: #5CD6A8;
+      --mint-soft: #E6FAF2;
+      --coral: #FF6B8B;
+      --coral-soft: #FFEBEF;
+      --butter: #FFE066;
+      --butter-soft: #FFF8D6;
+      --cream-gray: #E6DFD5;
     }
 
     *, *::before, *::after {
@@ -38,12 +40,16 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #000000;
+      background: #231D1B;
       font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
       font-feature-settings: "tnum" on;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-jua {
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-weight: 400;
     }
 
     .viewport {
@@ -51,7 +57,7 @@
       height: 100vh;
       overflow: hidden;
       position: relative;
-      background: #050507;
+      background: #231D1B;
     }
 
     /* Logical 1600x900 Stage */
@@ -64,11 +70,10 @@
       transform: translate(-50%, -50%) scale(var(--stage-scale));
       transform-origin: center center;
       overflow: hidden;
-      background: var(--bg-light);
-    }
-
-    .stage.is-dark {
-      background: var(--bg-dark);
+      background-color: var(--cream-bg);
+      background-image: radial-gradient(rgba(45, 38, 36, 0.07) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: var(--ink);
     }
 
     /* Slides */
@@ -77,21 +82,14 @@
       inset: 0;
       width: 1600px;
       height: 900px;
-      padding: 58px 80px 56px;
+      padding: 48px 74px 52px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: var(--bg-light);
-      color: var(--ink-primary);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.52s var(--ease-apple), visibility 0.52s;
-    }
-
-    .slide.theme-dark {
-      background: var(--bg-dark);
-      color: var(--ink-dark);
+      transition: opacity 0.44s var(--ease-pop), visibility 0.44s;
     }
 
     .slide.active {
@@ -101,33 +99,12 @@
       z-index: 2;
     }
 
-    /* Typography */
-    .eyebrow {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--apple-blue);
-      margin-bottom: 10px;
-    }
-
-    .theme-dark .eyebrow {
-      color: var(--blue-dark);
-    }
-
-    .headline {
-      font-size: 42px;
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.22;
-      color: var(--ink-primary);
-      word-break: keep-all;
-    }
-
+    /* Header & Stickers */
     .slide-header {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 32px;
+      gap: 28px;
       flex-shrink: 0;
     }
 
@@ -136,13 +113,58 @@
       min-width: 0;
     }
 
+    .sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--butter);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+    }
+
+    .sticker-badge.sky { background: var(--sky-soft); }
+    .sticker-badge.mint { background: var(--mint-soft); }
+    .sticker-badge.coral { background: var(--coral-soft); }
+
+    .headline {
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .hl-butter {
+      background: linear-gradient(180deg, transparent 58%, var(--butter) 58%, var(--butter) 92%, transparent 92%);
+      padding: 0 3px;
+    }
+
+    .hl-sky {
+      background: linear-gradient(180deg, transparent 58%, #BFE0FF 58%, #BFE0FF 92%, transparent 92%);
+      padding: 0 3px;
+    }
+
+    .hl-coral {
+      background: linear-gradient(180deg, transparent 58%, #FFC2D0 58%, #FFC2D0 92%, transparent 92%);
+      padding: 0 3px;
+    }
+
     .slide-body {
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      margin: 26px 0 18px;
+      margin: 22px 0 14px;
     }
 
     .slide-footer {
@@ -150,81 +172,73 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      min-height: 28px;
-      padding-right: 340px;
+      padding-right: 350px;
+      min-height: 24px;
     }
 
     .footnote {
       font-size: 12.5px;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      color: var(--ink-muted);
+      color: var(--taupe);
       line-height: 1.4;
+      letter-spacing: -0.01em;
     }
 
-    .footnote-right {
-      margin-left: auto;
-      text-align: right;
+    /* Sticker & Record Jacket Card */
+    .zine-card {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 24px 28px;
     }
 
-    /* Bento Cards (Borderless on Light, Subtle 1px on Dark) */
-    .bento {
-      background: var(--card-light);
-      border-radius: 24px;
-      padding: 28px 32px;
-    }
+    .zine-card.soft-sky { background: var(--sky-soft); }
+    .zine-card.soft-mint { background: var(--mint-soft); }
+    .zine-card.soft-coral { background: var(--coral-soft); }
+    .zine-card.soft-butter { background: var(--butter-soft); }
 
-    .bento-dark {
-      background: var(--card-dark);
-      border-radius: 24px;
-      border: 1px solid var(--border-dark);
-      padding: 30px 34px;
-    }
-
-    .bento-dark.blue-emphasis {
-      border-color: rgba(41, 151, 255, 0.45);
-    }
-
-    .bento-kicker {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink-muted);
+    .card-kicker {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--butter-soft);
+      color: var(--ink);
       margin-bottom: 10px;
     }
 
-    .bento-kicker.blue { color: var(--apple-blue); }
-    .bento-kicker.slate { color: var(--dark-slate); }
-    .bento-kicker.dark-blue { color: var(--blue-dark); }
+    .card-kicker.sky { background: var(--sky-soft); }
+    .card-kicker.mint { background: var(--mint-soft); }
+    .card-kicker.coral { background: var(--coral-soft); }
 
-    .hero-metric {
-      font-size: 68px;
-      font-weight: 700;
-      letter-spacing: -0.045em;
+    .hero-num {
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 62px;
       line-height: 1.05;
-      color: var(--ink-primary);
+      color: var(--ink);
     }
 
-    .hero-metric.blue { color: var(--apple-blue); }
-    .hero-metric.slate { color: var(--dark-slate); }
-
-    .body-copy {
-      font-size: 18px;
-      font-weight: 400;
-      letter-spacing: -0.02em;
+    .body-text {
+      font-size: 17.5px;
       line-height: 1.55;
-      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      word-break: keep-all;
     }
 
-    .body-copy.muted {
-      color: var(--ink-muted);
+    .body-text.muted {
+      color: var(--taupe);
     }
 
-    /* Segmented Control */
+    /* Segmented Pill Toggle */
     .seg-control {
       display: inline-flex;
-      background: #E8E8ED;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
       padding: 4px;
       border-radius: 999px;
       gap: 4px;
@@ -234,21 +248,19 @@
     .seg-btn {
       border: none;
       background: transparent;
-      color: var(--ink-muted);
+      color: var(--taupe);
       font-family: inherit;
       font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      padding: 8px 18px;
+      font-weight: 700;
+      padding: 7px 18px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.28s var(--ease-apple), color 0.28s var(--ease-apple);
+      transition: background 0.22s, color 0.22s;
     }
 
     .seg-btn[aria-selected="true"] {
-      background: #FFFFFF;
-      color: var(--ink-primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      background: var(--butter);
+      color: var(--ink);
     }
 
     .seg-panel {
@@ -261,118 +273,158 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      animation: panelFade 0.36s var(--ease-apple) both;
     }
 
-    @keyframes panelFade {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    /* Slide 1: Cover + Vinyl LP */
+    .s1-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 40px;
+      align-items: center;
+      flex: 1;
     }
 
-    /* Slide 1: Cover */
     .s1-title {
-      font-size: 72px;
-      font-weight: 700;
-      letter-spacing: -0.045em;
-      line-height: 1.16;
-      background: linear-gradient(180deg, #FFFFFF 0%, #A1A1A6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 22px;
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 60px;
+      line-height: 1.22;
+      color: var(--ink);
       word-break: keep-all;
+      margin-bottom: 18px;
     }
 
     .s1-sub {
-      font-size: 23px;
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.45;
-      color: var(--ink-dark-muted);
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--taupe);
+      margin-bottom: 28px;
+      word-break: keep-all;
     }
 
-    .s1-spec {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 26px;
-    }
-
-    .s1-spec-card {
-      background: var(--card-dark);
-      border: 1px solid var(--border-dark);
-      border-radius: 18px;
-      padding: 20px 26px;
+    .s1-chips {
       display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .s1-chip {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 8px;
     }
 
-    .s1-spec-label {
-      font-size: 14px;
-      color: var(--ink-dark-muted);
-      letter-spacing: -0.015em;
+    .chip-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      display: inline-block;
     }
 
-    .s1-spec-val {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--ink-dark);
-      letter-spacing: -0.025em;
-    }
-
-    /* Slide 2 */
-    .s2-top-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 22px;
-    }
-
-    .s2-card-title {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink-primary);
-      margin-bottom: 14px;
-      line-height: 1.3;
-    }
-
-    .s2-quote-list {
+    .lp-sleeve {
+      position: relative;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 28px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      align-items: center;
+      gap: 18px;
     }
 
-    .s2-question-card {
-      background: var(--card-light);
-      border-radius: 24px;
-      padding: 28px 36px;
+    .tape-strip {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 140px;
+      height: 26px;
+      background: rgba(255, 224, 102, 0.86);
+      border: 1.5px solid var(--ink);
+      z-index: 3;
+    }
+
+    /* Slide 2: Polaroid & Quote */
+    .s2-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      margin-bottom: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .polaroid {
+      position: relative;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 22px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .media-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      background: var(--butter-soft);
       display: flex;
       align-items: center;
-      gap: 32px;
+      justify-content: center;
     }
 
-    .s2-q-label {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--apple-blue);
-      white-space: nowrap;
-      letter-spacing: -0.02em;
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .s2-q-text {
-      font-size: 23px;
+    .missing-placeholder {
+      width: 100%;
+      height: 100%;
+      border: 2px dashed var(--taupe);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.42;
-      color: var(--ink-primary);
+      color: var(--taupe);
+      padding: 14px;
     }
 
-    /* Slide 3 */
+    .s2-banner {
+      background: var(--butter-soft);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Slide 3: Chart 1 + comment1.png with auto mask */
     .s3-grid {
       display: grid;
-      grid-template-columns: 1.38fr 1fr;
+      grid-template-columns: 1.26fr 1fr;
       gap: 24px;
       height: 100%;
     }
@@ -380,16 +432,64 @@
     .s3-right {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 18px;
       height: 100%;
     }
 
-    .s3-right .bento {
-      flex: 1;
+    .comment-evidence-box {
+      position: relative;
+      display: inline-block;
+      width: 372px;
+      max-width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: 3px 3px 0 rgba(45, 38, 36, 0.14);
+    }
+
+    .comment-evidence-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Surgical anonymization over avatar (left:0..14%, top:0..42%) + handle (@히히-l3m at left:16..53%, top:0..22%) */
+    .mask-avatar {
+      position: absolute;
+      top: 2%;
+      left: 1%;
+      width: 14.5%;
+      height: 36%;
+      background: var(--butter);
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      gap: 12px;
+      font-family: 'Jua', sans-serif;
+      font-size: 13px;
+      color: var(--ink);
+      pointer-events: none;
+    }
+
+    .mask-handle {
+      position: absolute;
+      top: 0%;
+      left: 16%;
+      width: 44%;
+      height: 22.5%;
+      background: var(--butter);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 0 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      pointer-events: none;
     }
 
     /* Slide 4 */
@@ -400,101 +500,67 @@
       height: 100%;
     }
 
-    .s4-quotes {
+    .s4-right {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 18px;
       height: 100%;
     }
 
-    .s4-quotes .bento {
+    .s4-right .zine-card {
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 12px;
     }
 
-    .quote-body {
-      font-size: 19px;
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      line-height: 1.52;
-      color: var(--ink-primary);
-    }
-
-    .quote-source {
-      font-size: 14px;
-      color: var(--ink-muted);
-      letter-spacing: -0.015em;
-    }
-
-    /* Table */
-    .table-card {
-      background: var(--card-light);
-      border-radius: 24px;
-      padding: 24px 32px;
-      width: 100%;
-    }
-
-    table.apple-table {
+    /* Tables */
+    table.zine-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 16px;
-      letter-spacing: -0.02em;
+      font-size: 15.5px;
     }
 
-    table.apple-table th {
+    table.zine-table th {
       text-align: left;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--taupe);
+      padding: 9px 12px;
+      border-bottom: 2px solid var(--ink);
     }
 
-    table.apple-table td {
-      padding: 12px 12px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-      color: var(--ink-primary);
+    table.zine-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(45, 38, 36, 0.14);
+      color: var(--ink);
     }
 
-    table.apple-table tr:last-child td {
+    table.zine-table tr:last-child td {
       border-bottom: none;
     }
 
-    table.apple-table th.num,
-    table.apple-table td.num {
+    table.zine-table th.num,
+    table.zine-table td.num {
       text-align: right;
     }
 
-    table.apple-table tr.emph td {
-      font-weight: 700;
-    }
+    table.zine-table tr.row-coral td { background: var(--coral-soft); font-weight: 700; }
+    table.zine-table tr.row-sky td { background: var(--sky-soft); font-weight: 700; }
 
     /* Slide 5 */
-    .s5-top {
-      background: var(--card-light);
-      border-radius: 24px;
-      padding: 24px 32px;
+    .s5-player {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 18px 28px;
       display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 28px;
-      margin-bottom: 22px;
-    }
-
-    .s5-top-item-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--apple-blue);
-      margin-bottom: 6px;
-    }
-
-    .s5-top-item-val {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink-primary);
-      margin-bottom: 4px;
+      grid-template-columns: 0.9fr 1.15fr 1.15fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 20px;
     }
 
     .s5-arms {
@@ -504,54 +570,45 @@
       flex: 1;
     }
 
-    .s5-arms .bento {
+    .s5-arms .zine-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-    }
-
-    .s5-arm-title {
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink-primary);
-      margin-bottom: 12px;
-      line-height: 1.3;
     }
 
     /* Slide 6 */
     .s6-layout {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       height: 100%;
     }
 
-    .s6-charts-row {
+    .s6-charts {
       display: grid;
-      grid-template-columns: 1.22fr 1fr;
-      gap: 24px;
+      grid-template-columns: 1.24fr 1fr;
+      gap: 22px;
       flex: 1;
       min-height: 0;
     }
 
     .s6-stat-bar {
-      background: var(--card-light);
+      background: var(--butter-soft);
+      border: 2px solid var(--ink);
       border-radius: 18px;
-      padding: 16px 28px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 14px 24px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      font-size: 15px;
-      letter-spacing: -0.02em;
+      gap: 22px;
+      font-size: 14.5px;
       line-height: 1.45;
-      color: var(--ink-primary);
     }
 
     /* Slide 7 */
     .s7-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.32fr 1fr;
       gap: 24px;
       height: 100%;
     }
@@ -559,93 +616,71 @@
     .s7-right {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
       height: 100%;
     }
 
-    .s7-right .bento {
+    .s7-right .zine-card {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    /* Slide 8: Closing */
+    /* Slide 8: Vinyl Jacket Before/After */
     .s8-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      height: 100%;
+      gap: 26px;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 16px;
     }
 
-    .s8-card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 22px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    .s8-tag {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-dark-muted);
-    }
-
-    .s8-tag.blue {
-      color: var(--blue-dark);
-    }
-
-    .s8-card-title {
-      font-size: 27px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink-dark);
-      margin-bottom: 20px;
-      line-height: 1.3;
-    }
-
-    .s8-rows {
+    .jacket-card {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 5px 5px 0 var(--ink);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 18px;
     }
 
-    .s8-row-label {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink-dark-muted);
-      margin-bottom: 5px;
+    .jacket-head {
+      padding: 16px 28px;
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .s8-row-label.blue {
-      color: var(--blue-dark);
+    .jacket-head.coral { background: var(--coral-soft); }
+    .jacket-head.sky { background: var(--sky-soft); }
+
+    .jacket-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 14px;
     }
 
-    .s8-row-text {
-      font-size: 18.5px;
-      line-height: 1.5;
-      letter-spacing: -0.02em;
-      color: var(--ink-dark);
-    }
-
-    .s8-closing {
-      font-size: 21px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      color: var(--ink-dark);
-      text-align: center;
-      padding: 18px 28px;
+    .s8-ending {
+      background: var(--butter);
+      border: 2px solid var(--ink);
       border-radius: 18px;
-      background: var(--card-dark);
-      border: 1px solid var(--border-dark);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 15px 28px;
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: 22px;
+      text-align: center;
+      color: var(--ink);
     }
 
-    /* SVG Charts */
+    /* SVG */
     .svg-chart {
       width: 100%;
       height: auto;
@@ -654,107 +689,73 @@
 
     .bar-anim {
       transform-box: fill-box;
-      transition: transform 0.65s var(--ease-apple);
+      transition: transform 0.6s var(--ease-pop);
     }
 
-    .bar-anim-y {
-      transform-origin: bottom center;
-      transform: scaleY(0);
-    }
+    .bar-anim-y { transform-origin: bottom center; transform: scaleY(0); }
+    .slide.active .bar-anim-y { transform: scaleY(1); }
+    .bar-anim-x { transform-origin: left center; transform: scaleX(0); }
+    .slide.active .bar-anim-x { transform: scaleX(1); }
 
-    .slide.active .bar-anim-y {
-      transform: scaleY(1);
-    }
-
-    .bar-anim-x {
-      transform-origin: left center;
-      transform: scaleX(0);
-    }
-
-    .slide.active .bar-anim-x {
-      transform: scaleX(1);
-    }
-
-    /* Bottom-Right Mini Control Dock */
+    /* Capsule Control Dock */
     .control-dock {
       position: absolute;
-      right: 32px;
-      bottom: 22px;
+      right: 28px;
+      bottom: 18px;
       z-index: 30;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(245, 245, 247, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      color: var(--ink-primary);
-    }
-
-    .stage.is-dark .control-dock {
-      background: rgba(28, 28, 30, 0.82);
-      border-color: rgba(255, 255, 255, 0.12);
-      color: var(--ink-dark);
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--ink);
     }
 
     .dock-item {
       font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      padding: 4px 8px;
-      color: inherit;
+      font-weight: 700;
+      padding: 3px 7px;
       white-space: nowrap;
     }
 
     .dock-btn {
       border: none;
       background: transparent;
-      color: inherit;
+      color: var(--ink);
       font-family: inherit;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s;
     }
 
-    .dock-btn:hover {
-      background: rgba(0, 0, 0, 0.07);
-    }
-
-    .stage.is-dark .dock-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
+    .dock-btn:hover { background: var(--butter); }
 
     .dock-sep {
-      width: 1px;
+      width: 1.5px;
       height: 14px;
-      background: rgba(128, 128, 134, 0.3);
+      background: rgba(45, 38, 36, 0.25);
     }
 
-    /* Progress Bar */
     .progress-track {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 3px;
-      background: rgba(128, 128, 134, 0.14);
+      height: 4px;
+      background: rgba(45, 38, 36, 0.1);
       z-index: 25;
     }
 
     .progress-fill {
       height: 100%;
       width: 12.5%;
-      background: var(--apple-blue);
-      transition: width 0.45s var(--ease-apple);
-    }
-
-    .stage.is-dark .progress-fill {
-      background: var(--blue-dark);
+      background: var(--sky);
+      transition: width 0.4s var(--ease-pop);
     }
 
     /* Presenter Notes Drawer (N) */
@@ -764,72 +765,57 @@
       right: 0;
       bottom: 0;
       z-index: 40;
-      background: rgba(20, 20, 22, 0.96);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      color: var(--ink-dark);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 26px 80px 30px;
+      background: var(--white);
+      color: var(--ink);
+      border-top: 3px solid var(--ink);
+      padding: 24px 74px 28px;
       display: grid;
       grid-template-columns: 1.4fr 1fr;
-      gap: 32px;
+      gap: 28px;
       transform: translateY(100%);
-      transition: transform 0.38s var(--ease-apple);
+      transition: transform 0.36s var(--ease-pop);
     }
 
-    .notes-drawer.open {
-      transform: translateY(0);
-    }
+    .notes-drawer.open { transform: translateY(0); }
 
     .notes-meta {
+      display: inline-block;
       font-size: 13px;
       font-weight: 700;
-      color: var(--blue-dark);
-      margin-bottom: 8px;
-      letter-spacing: -0.01em;
+      background: var(--butter);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 12px;
+      margin-bottom: 10px;
     }
 
     .notes-script {
       font-size: 18px;
       line-height: 1.58;
-      color: #F5F5F7;
-      letter-spacing: -0.015em;
+      color: var(--ink);
     }
 
     .notes-qa {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 18px 22px;
+      background: var(--butter-soft);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px 20px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .notes-q {
-      font-size: 15px;
-      font-weight: 700;
-      color: #FFFFFF;
-      line-height: 1.45;
-    }
-
-    .notes-a {
-      font-size: 15px;
-      line-height: 1.5;
-      color: #C7C7CC;
-    }
-
     .notes-close {
       position: absolute;
-      top: 16px;
-      right: 28px;
-      border: none;
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
+      top: 14px;
+      right: 26px;
+      border: 1.5px solid var(--ink);
+      background: var(--butter);
+      color: var(--ink);
       font-family: inherit;
       font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 12px;
+      font-weight: 700;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -839,83 +825,56 @@
       position: absolute;
       inset: 0;
       z-index: 50;
-      background: rgba(10, 10, 12, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(255, 251, 242, 0.96);
       padding: 48px 72px;
       display: none;
       flex-direction: column;
       justify-content: center;
-      gap: 28px;
+      gap: 24px;
     }
 
-    .overview-modal.open {
-      display: flex;
-    }
-
-    .overview-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #F5F5F7;
-    }
+    .overview-modal.open { display: flex; }
 
     .overview-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
+      gap: 20px;
     }
 
     .overview-card {
       aspect-ratio: 16 / 9;
-      background: #FFFFFF;
-      color: var(--ink-primary);
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
-      border: 2px solid transparent;
       cursor: pointer;
-      transition: border-color 0.2s, opacity 0.2s;
-    }
-
-    .overview-card.dark-thumb {
-      background: #141416;
-      color: #F5F5F7;
-      border-color: rgba(255, 255, 255, 0.12);
     }
 
     .overview-card.current {
-      border-color: var(--blue-dark);
-    }
-
-    .overview-card:hover {
-      opacity: 0.9;
+      background: var(--butter-soft);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
       .bar-anim-y { transform: scaleY(1) !important; }
       .bar-anim-x { transform: scaleX(1) !important; }
     }
 
     @media print {
-      @page {
-        size: 1600px 900px;
-        margin: 0;
-      }
+      @page { size: 1600px 900px; margin: 0; }
       html, body, .viewport, .stage {
         width: 1600px !important;
         height: auto !important;
         position: static !important;
         transform: none !important;
         overflow: visible !important;
-        background: #FFFFFF !important;
+        background: var(--cream-bg) !important;
       }
       .slide {
         position: relative !important;
@@ -926,245 +885,310 @@
       }
       .bar-anim-y { transform: scaleY(1) !important; }
       .bar-anim-x { transform: scaleX(1) !important; }
-      .control-dock, .progress-track, .notes-drawer, .overview-modal {
-        display: none !important;
-      }
+      .control-dock, .progress-track, .notes-drawer, .overview-modal { display: none !important; }
     }
   </style>
 </head>
 <body>
   <div class="viewport">
-    <main class="stage is-dark" id="stage" aria-live="polite">
+    <main class="stage" id="stage" aria-live="polite">
 
       <!-- =========================================================
            SLIDE 1: COVER (0:00~0:15 · 15s)
            ========================================================= -->
-      <section class="slide theme-dark active" data-slide="1" data-title="표지: AI 음악 거부감의 진짜 원인과 해법" data-time="15초 · 0:00~0:15">
+      <section class="slide active" data-slide="1" data-title="표지: 대중은 ‘좋으면 그만’, 왜 악플은 터질까?" data-time="15초 · 0:00~0:15">
         <div>
-          <div class="eyebrow">데이터 기반 AI 음원 브랜딩 전략</div>
+          <div class="sticker-badge">AI MUSIC BRANDING ZINE · DATA REPORT</div>
         </div>
-        <div style="display:flex; flex-direction:column; justify-content:center; flex:1;">
-          <h1 class="s1-title">AI 음악 거부감의 진짜 원인과 해법.<br />인간 무대 편승에서 독립 페르소나로.</h1>
-          <p class="s1-sub">유튜브 댓글 401건 실측과 통제 A/B 테스트 모델(N=30)로 검증한 사전 고지·캐릭터 전략</p>
-        </div>
-        <div class="s1-spec">
-          <div class="s1-spec-card">
-            <span class="s1-spec-label">문제 제기</span>
-            <span class="s1-spec-val">유튜브 실측 n=401</span>
-          </div>
-          <div class="s1-spec-card">
-            <span class="s1-spec-label">인과 검증</span>
-            <span class="s1-spec-val">통제 A/B 모델 N=30</span>
-          </div>
-          <div class="s1-spec-card" style="border-color: rgba(41,151,255,0.4);">
-            <span class="s1-spec-label" style="color:var(--blue-dark);">해법</span>
-            <span class="s1-spec-val">보컬로이드형 독립 페르소나</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           SLIDE 2: REAL-WORLD CONFLICT (0:15~0:40 · 25s)
-           ========================================================= -->
-      <section class="slide" data-slide="2" data-title="현실 충돌과 문제 인식" data-time="25초 · 0:15~0:40">
-        <div class="slide-header">
-          <div class="slide-header-text">
-            <div class="eyebrow">문제 인식 · 인간 무대에 올라탄 AI</div>
-            <h2 class="headline">AI 음원이 인간 가수의 차트·무대에 그대로 올라타자 거센 반발이 터졌다.</h2>
-          </div>
-        </div>
-        <div class="slide-body">
-          <div class="s2-top-grid">
-            <div class="bento">
-              <div class="bento-kicker blue">채널A 보도 · 2026.11.30</div>
-              <h3 class="s2-card-title">멜론 1위에 이어 SBS ‘인기가요’ 1위 등극</h3>
-              <p class="body-copy">AI 활용 곡 <strong>‘꿈꾸던 어른이 되었나요’(머무르)</strong>가 인간 가수들과 동일한 음원 차트와 음악 방송 무대에 올라 1위를 차지했고, 발표 직후 얼어붙은 현장 가수들의 침묵이 그대로 송출되었다.</p>
-              <p class="footnote" style="margin-top:16px;">출처: 채널A 자막뉴스 (youtube.com/watch?v=cKBjfaLBHEY)</p>
+        <div class="s1-grid">
+          <div>
+            <h1 class="s1-title">
+              대중은 ‘좋으면 그만’,<br />왜 악플은 터질까?<br />
+              <span class="hl-butter">인간 무대 편승 대신 독립 페르소나로!</span>
+            </h1>
+            <p class="s1-sub">유튜브 댓글 401건 정제 실측과 동일 30초 인디 팝 음원 통제 A/B 테스트 모델(총 N=30)로 풀어낸 AI 음원 브랜딩 전략</p>
+            <div class="s1-chips">
+              <span class="s1-chip"><i class="chip-dot" style="background:var(--coral);"></i>유튜브 댓글 실측 n=401</span>
+              <span class="s1-chip"><i class="chip-dot" style="background:var(--mint);"></i>통제 A/B 모델 N=30</span>
+              <span class="s1-chip"><i class="chip-dot" style="background:var(--sky);"></i>보컬로이드형 페르소나 해법</span>
             </div>
-            <div class="bento">
-              <div class="bento-kicker slate">가수 김재중 SNS 비판</div>
-              <h3 class="s2-card-title">“인간과 동등한 지위 부여는 다른 문제”</h3>
-              <div class="s2-quote-list">
-                <p class="body-copy">“오늘의 진짜 1위는 무대 위에 있었던 가수분들이었다.”</p>
-                <p class="body-copy">“AI가 만들어낸 성과를 인정하는 것과 인간과 동등한 지위를 부여하는 것은 다른 문제다.”</p>
+          </div>
+
+          <!-- Pastel Vinyl LP Jacket Illustration -->
+          <div class="lp-sleeve">
+            <div class="tape-strip"></div>
+            <svg viewBox="0 0 360 360" width="320" height="320" role="img" aria-label="파스텔 바이닐 LP 레코드 일러스트">
+              <!-- Outer LP Disc -->
+              <circle cx="180" cy="180" r="168" fill="#2D2624" />
+              <circle cx="180" cy="180" r="150" fill="none" stroke="rgba(255,251,242,0.14)" stroke-width="1.5" />
+              <circle cx="180" cy="180" r="132" fill="none" stroke="rgba(255,251,242,0.14)" stroke-width="1.5" />
+              <circle cx="180" cy="180" r="114" fill="none" stroke="rgba(255,251,242,0.14)" stroke-width="1.5" />
+              <!-- Pastel Label -->
+              <circle cx="180" cy="180" r="88" fill="#FFE066" stroke="#2D2624" stroke-width="3" />
+              <path d="M 92 180 A 88 88 0 0 1 268 180 Z" fill="#4FA3FF" stroke="#2D2624" stroke-width="2.5" />
+              <path d="M 110 180 A 70 70 0 0 0 250 180 Z" fill="#5CD6A8" stroke="#2D2624" stroke-width="2" />
+              <text x="180" y="148" text-anchor="middle" font-family="Jua, sans-serif" font-size="14" fill="#FFFFFF">SIDE A · DATA ZINE</text>
+              <circle cx="180" cy="180" r="14" fill="#FFFBF2" stroke="#2D2624" stroke-width="3" />
+              <!-- Cute Tonearm -->
+              <line x1="322" y1="42" x2="258" y2="178" stroke="#FF6B8B" stroke-width="9" stroke-linecap="round" />
+              <circle cx="322" cy="42" r="18" fill="#FFE066" stroke="#2D2624" stroke-width="3" />
+              <rect x="242" y="168" width="24" height="34" rx="6" transform="rotate(24 254 185)" fill="#FFFFFF" stroke="#2D2624" stroke-width="2.5" />
+            </svg>
+            <div style="width:100%; display:flex; flex-direction:column; gap:6px; border-top:2px dashed rgba(45,38,36,0.2); padding-top:12px;">
+              <div style="display:flex; justify-content:space-between; font-size:14.5px; font-weight:700;">
+                <span>Track 01. YouTube n=401</span>
+                <span style="color:var(--taupe);">01:35</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:14.5px; font-weight:700;">
+                <span>Track 02. A/B Test N=30</span>
+                <span style="color:var(--taupe);">03:30</span>
               </div>
             </div>
           </div>
-          <div class="s2-question-card">
-            <div class="s2-q-label">핵심 질문</div>
-            <p class="s2-q-text">대중은 ‘기계 음악’ 자체를 거부하는 걸까, 아니면 <span style="color:var(--apple-blue);">인간 가수의 무대에 정체를 숨긴 채 섞여 들어오는 방식</span>을 거부하는 걸까?</p>
-          </div>
         </div>
         <div class="slide-footer">
-          <span class="footnote footnote-right">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
+          <span class="footnote">Soft Pop Vinyl &amp; Sticker Zine · 3분 30초 발표용 인터랙티브 웹 덱</span>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 3: YOUTUBE REAL DATA 01 (0:40~1:10 · 30s)
+           SLIDE 2: STEP 01 + thumbnail.avif (0:15~0:40 · 25s)
            ========================================================= -->
-      <section class="slide" data-slide="3" data-title="유튜브 실측 문제 제기 ① 극명한 온도차" data-time="30초 · 0:40~1:10">
+      <section class="slide" data-slide="2" data-title="문제 인식: 지상파 1위와 갑론을박" data-time="25초 · 0:15~0:40">
         <div class="slide-header">
           <div class="slide-header-text">
-            <div class="eyebrow">유튜브 실측 문제 제기 01 · 극명한 온도차</div>
-            <h2 class="headline">AI 음악 논란엔 거부 공감이 쏠렸지만, 완전 기계음인 보컬로이드엔 호감이 압도적이었다.</h2>
+            <div class="sticker-badge">STEP 01 · 지상파 1위와 갑론을박</div>
+            <h2 class="headline">대중은 노래가 좋아 1위로 올렸지만, <span class="hl-coral">‘인간 가수의 무대’</span>에선 반발이 터졌다.</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="s2-grid">
+            <div class="polaroid">
+              <div class="tape-strip"></div>
+              <div class="media-frame" id="thumb-frame">
+                <img src="./thumbnail.avif" alt="채널A 자막뉴스 AI 가수 지상파 1위 보도 썸네일"
+                     onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./assets/thumbnail.avif';}else{this.parentElement.innerHTML='<div class=&quot;missing-placeholder&quot;>thumbnail.avif 이미지 프레임<br/>(채널A 2026.11.30 보도 장면)</div>';}" />
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:16.5px; margin-bottom:4px;">채널A 자막뉴스(2026.11.30) — 대중 스트리밍으로 지상파 1위 등극 vs 무대 위 갑론을박</div>
+                <p class="body-text muted" style="font-size:15px;">AI 활용 제작 곡 ‘꿈꾸던 어른이 되었나요’(머무르)가 멜론 1위에 이어 SBS ‘인기가요’ 1위를 차지하자, 발표 직후 현장 가수들이 말을 잇지 못하는 장면이 송출되었다.</p>
+              </div>
+            </div>
+
+            <div class="zine-card soft-coral" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <span class="card-kicker coral">현장·전문가 비판 시각 · 가수 김재중 SNS</span>
+                <h3 class="font-jua" style="font-size:28px; margin:8px 0 16px; line-height:1.3;">“인간과 동등한 지위 부여는 다른 문제”</h3>
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                  <div style="background:var(--white); border:2px solid var(--ink); border-radius:16px; padding:16px 20px;">
+                    <p class="body-text" style="font-weight:600;">“오늘의 진짜 1위는 무대 위에 있었던 가수분들이었다.”</p>
+                  </div>
+                  <div style="background:var(--white); border:2px solid var(--ink); border-radius:16px; padding:16px 20px;">
+                    <p class="body-text" style="font-weight:600;">“AI가 만들어낸 성과를 인정하는 것과 인간과 동등한 지위를 부여하는 것은 다른 문제다.”</p>
+                  </div>
+                </div>
+              </div>
+              <p class="footnote">출처: 채널A 자막뉴스 (2026.11.30 · youtube.com/watch?v=cKBjfaLBHEY)</p>
+            </div>
+          </div>
+
+          <div class="s2-banner">
+            <span class="sticker-badge" style="margin:0; flex-shrink:0;">핵심 질문</span>
+            <p class="body-text" style="font-weight:700; font-size:20px;">일반 대중은 좋다고 듣는데 왜 논란이 커질까? 크리에이터는 채널 프로필과 정체성을 어떻게 브랜딩해야 할까?</p>
+          </div>
+        </div>
+        <div class="slide-footer">
+          <span class="footnote">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 3: YOUTUBE STEP 02-1 + comment1.png + MASKING (0:40~1:10 · 30s)
+           ========================================================= -->
+      <section class="slide" data-slide="3" data-title="유튜브 여론 ① 대중의 무심함 vs 고관여 소수 장악" data-time="30초 · 0:40~1:10">
+        <div class="slide-header">
+          <div class="slide-header-text">
+            <div class="sticker-badge sky">STEP 02 · 대중의 무심함 vs 고관여 소수의 여론 장악</div>
+            <h2 class="headline">머릿수는 <span class="hl-butter">‘좋으면 그만(35.0%)’</span>이 많지만, 베댓 공감 <span class="hl-coral">71.0%</span>는 비판·분리 요구가 장악했다.</h2>
           </div>
         </div>
         <div class="slide-body">
           <div class="s3-grid">
-            <div class="bento" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <!-- Chart 1: A-group Count % vs Like % -->
+            <div class="zine-card" style="display:flex; flex-direction:column; justify-content:space-between;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="bento-kicker" style="margin:0; color:var(--ink-primary);">집단별 댓글 공감(좋아요) 비중 대조 (0~100% 축)</span>
-                <span class="footnote">A그룹 n=257 (좋아요 1,847개) vs B그룹 n=144 (좋아요 4,880개)</span>
+                <span style="font-weight:700; font-size:16px;">A그룹(AI 논란 영상 3편 · n=257) 댓글 건수 vs 좋아요 비중</span>
+                <div style="display:flex; gap:12px; font-size:13px; color:var(--taupe); font-weight:600;">
+                  <span><i style="display:inline-block;width:10px;height:10px;border:1.5px solid var(--ink);background:var(--cream-gray);border-radius:3px;margin-right:4px;"></i>건수 비중(%)</span>
+                  <span><i style="display:inline-block;width:10px;height:10px;border:1.5px solid var(--ink);background:var(--coral);border-radius:3px;margin-right:4px;"></i>좋아요 공감(%)</span>
+                </div>
               </div>
-              <svg class="svg-chart" viewBox="0 0 760 400" role="img" aria-label="A그룹 AI 논란 영상과 B그룹 보컬로이드 영상 댓글 좋아요 비중 비교">
-                <!-- Y axis 0 to 100%: y=330 (0%) to y=50 (100%) -> 2.8px per 1% -->
-                <line x1="72" y1="330" x2="730" y2="330" stroke="#1D1D1F" stroke-width="1.4" />
-                <line x1="72" y1="260" x2="730" y2="260" stroke="rgba(0,0,0,0.06)" />
-                <line x1="72" y1="190" x2="730" y2="190" stroke="rgba(0,0,0,0.06)" />
-                <line x1="72" y1="120" x2="730" y2="120" stroke="rgba(0,0,0,0.06)" />
-                <line x1="72" y1="50" x2="730" y2="50" stroke="rgba(0,0,0,0.06)" />
-                <text x="60" y="334" text-anchor="end" font-size="13" fill="#86868B">0%</text>
-                <text x="60" y="264" text-anchor="end" font-size="13" fill="#86868B">25%</text>
-                <text x="60" y="194" text-anchor="end" font-size="13" fill="#86868B">50%</text>
-                <text x="60" y="124" text-anchor="end" font-size="13" fill="#86868B">75%</text>
-                <text x="60" y="54" text-anchor="end" font-size="13" fill="#86868B">100%</text>
-                <text x="20" y="195" text-anchor="middle" font-size="13" font-weight="600" fill="#86868B" transform="rotate(-90 20 195)">좋아요 공감 비중 (%)</text>
+              <svg class="svg-chart" viewBox="0 0 700 370" role="img" aria-label="A그룹 성향별 댓글 건수 비중과 좋아요 비중 비교 막대 차트">
+                <!-- Y axis 0 to 50%: y=305 (0%) to y=45 (50%) -> 5.2px per 1% -->
+                <line x1="68" y1="305" x2="675" y2="305" stroke="#2D2624" stroke-width="2" />
+                <line x1="68" y1="253" x2="675" y2="253" stroke="rgba(45,38,36,0.08)" />
+                <line x1="68" y1="201" x2="675" y2="201" stroke="rgba(45,38,36,0.08)" />
+                <line x1="68" y1="149" x2="675" y2="149" stroke="rgba(45,38,36,0.08)" />
+                <line x1="68" y1="97" x2="675" y2="97" stroke="rgba(45,38,36,0.08)" />
+                <line x1="68" y1="45" x2="675" y2="45" stroke="rgba(45,38,36,0.08)" />
+                <text x="58" y="309" text-anchor="end" font-size="13" fill="#7A6F6B">0%</text>
+                <text x="58" y="257" text-anchor="end" font-size="13" fill="#7A6F6B">10%</text>
+                <text x="58" y="205" text-anchor="end" font-size="13" fill="#7A6F6B">20%</text>
+                <text x="58" y="153" text-anchor="end" font-size="13" fill="#7A6F6B">30%</text>
+                <text x="58" y="101" text-anchor="end" font-size="13" fill="#7A6F6B">40%</text>
+                <text x="58" y="49" text-anchor="end" font-size="13" fill="#7A6F6B">50%</text>
+                <text x="20" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#7A6F6B" transform="rotate(-90 20 175)">비중 (% · 총 257건 / 1,847개)</text>
 
-                <!-- Group A: 부정 39.4% (110.3px), 분리요구 31.6% (88.5px), 긍정 13.2% (37.0px) -->
-                <rect class="bar-anim bar-anim-y" x="115" y="219.7" width="66" height="110.3" rx="6" fill="#3A3A3C" />
-                <text x="148" y="210" text-anchor="middle" font-size="16" font-weight="700" fill="#3A3A3C">39.4%</text>
-                <text x="148" y="354" text-anchor="middle" font-size="14" font-weight="600" fill="#1D1D1F">부정·거부</text>
-                <text x="148" y="374" text-anchor="middle" font-size="12.5" fill="#86868B">건수 26.1%</text>
+                <!-- 1. 긍정·수용: 35.0% (182px) -> 13.2% (68.6px) -->
+                <rect class="bar-anim bar-anim-y" x="102" y="123" width="44" height="182" rx="6" fill="#E6DFD5" stroke="#2D2624" stroke-width="2" />
+                <text x="124" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2D2624">35.0%</text>
+                <rect class="bar-anim bar-anim-y" x="154" y="236.4" width="44" height="68.6" rx="6" fill="#5CD6A8" stroke="#2D2624" stroke-width="2" />
+                <text x="176" y="227" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2D2624">13.2%</text>
+                <text x="150" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#2D2624">긍정·수용</text>
+                <text x="150" y="349" text-anchor="middle" font-size="12" fill="#7A6F6B">대중 주류 1위</text>
 
-                <rect class="bar-anim bar-anim-y" x="205" y="241.5" width="66" height="88.5" rx="6" fill="#6E6E73" />
-                <text x="238" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="#3A3A3C">31.6%</text>
-                <text x="238" y="354" text-anchor="middle" font-size="14" font-weight="600" fill="#1D1D1F">분리·제도</text>
-                <text x="238" y="374" text-anchor="middle" font-size="12.5" fill="#86868B">건수 15.6%</text>
+                <!-- 2. 부정·거부: 26.1% (135.7px) -> 39.4% (204.9px) -->
+                <rect class="bar-anim bar-anim-y" x="248" y="169.3" width="44" height="135.7" rx="6" fill="#E6DFD5" stroke="#2D2624" stroke-width="2" />
+                <text x="270" y="160" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7A6F6B">26.1%</text>
+                <rect class="bar-anim bar-anim-y" x="300" y="100.1" width="44" height="204.9" rx="6" fill="#FF6B8B" stroke="#2D2624" stroke-width="2" />
+                <text x="322" y="91" text-anchor="middle" font-size="14" font-weight="700" fill="#2D2624">39.4%</text>
+                <text x="296" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#2D2624">부정·거부</text>
+                <text x="296" y="349" text-anchor="middle" font-size="12" fill="#7A6F6B">익평삼 77.6% 집중</text>
 
-                <rect class="bar-anim bar-anim-y" x="295" y="293.0" width="66" height="37.0" rx="6" fill="#D2D2D7" />
-                <text x="328" y="283" text-anchor="middle" font-size="16" font-weight="700" fill="#86868B">13.2%</text>
-                <text x="328" y="354" text-anchor="middle" font-size="14" font-weight="600" fill="#1D1D1F">긍정·수용</text>
-                <text x="328" y="374" text-anchor="middle" font-size="12.5" fill="#86868B">건수 35.0%</text>
+                <!-- 3. 조건부·분리: 15.6% (81.1px) -> 31.6% (164.3px) -->
+                <rect class="bar-anim bar-anim-y" x="394" y="223.9" width="44" height="81.1" rx="6" fill="#E6DFD5" stroke="#2D2624" stroke-width="2" />
+                <text x="416" y="215" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7A6F6B">15.6%</text>
+                <rect class="bar-anim bar-anim-y" x="446" y="140.7" width="44" height="164.3" rx="6" fill="#4FA3FF" stroke="#2D2624" stroke-width="2" />
+                <text x="468" y="131" text-anchor="middle" font-size="14" font-weight="700" fill="#2D2624">31.6%</text>
+                <text x="442" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#2D2624">조건부·분리</text>
+                <text x="442" y="349" text-anchor="middle" font-size="12" fill="#7A6F6B">표기·차트 요구</text>
 
-                <line x1="406" y1="60" x2="406" y2="380" stroke="rgba(0,0,0,0.08)" stroke-dasharray="4 4" />
-                <text x="238" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#3A3A3C">A그룹 · 인간 차트 진입 AI 논란 (n=257)</text>
-                <text x="572" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0071E3">B그룹 · 완전 기계음 보컬로이드 (n=144)</text>
-
-                <!-- Group B: 부정 0.0%, 제도 0.0%, 긍정 89.7% (251.2px) -->
-                <rect x="448" y="328" width="66" height="2" fill="#D2D2D7" />
-                <text x="481" y="318" text-anchor="middle" font-size="15" font-weight="700" fill="#86868B">0.0%</text>
-                <text x="481" y="354" text-anchor="middle" font-size="14" font-weight="600" fill="#1D1D1F">부정·거부</text>
-                <text x="481" y="374" text-anchor="middle" font-size="12.5" fill="#86868B">0건</text>
-
-                <rect x="538" y="328" width="66" height="2" fill="#D2D2D7" />
-                <text x="571" y="318" text-anchor="middle" font-size="15" font-weight="700" fill="#86868B">0.0%</text>
-                <text x="571" y="354" text-anchor="middle" font-size="14" font-weight="600" fill="#1D1D1F">제도 논쟁</text>
-                <text x="571" y="374" text-anchor="middle" font-size="12.5" fill="#86868B">0건</text>
-
-                <rect class="bar-anim bar-anim-y" x="628" y="78.8" width="66" height="251.2" rx="6" fill="#0071E3" />
-                <text x="661" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#0071E3">89.7%</text>
-                <text x="661" y="354" text-anchor="middle" font-size="14" font-weight="700" fill="#0071E3">긍정·호감</text>
-                <text x="661" y="374" text-anchor="middle" font-size="12.5" fill="#0071E3">건수 69.4%</text>
+                <!-- 4. 중립·무관: 23.3% (121.2px) -> 15.9% (82.7px) -->
+                <rect class="bar-anim bar-anim-y" x="540" y="183.8" width="44" height="121.2" rx="6" fill="#E6DFD5" stroke="#2D2624" stroke-width="2" />
+                <text x="562" y="175" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7A6F6B">23.3%</text>
+                <rect class="bar-anim bar-anim-y" x="592" y="222.3" width="44" height="82.7" rx="6" fill="#D5CEC4" stroke="#2D2624" stroke-width="2" />
+                <text x="614" y="213" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7A6F6B">15.9%</text>
+                <text x="588" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#7A6F6B">중립·무관</text>
+                <text x="588" y="349" text-anchor="middle" font-size="12" fill="#7A6F6B">기타 잡담</text>
               </svg>
-              <span class="footnote">* A그룹 중립·무관: 건수 23.3%(60건) → 좋아요 15.9%(293개) | B그룹 기타: 건수 30.6%(44건) → 좋아요 10.3%(503개)</span>
+              <span class="footnote">* 일반 시사·토론 2편(n=109)에서는 긍정 건수 45.9% vs 부정 13.8%로 대중 수용이 압도적</span>
             </div>
 
             <div class="s3-right">
-              <div class="bento">
-                <div class="bento-kicker slate">A그룹 · 인간 차트 진입 AI 논란 (n=257)</div>
-                <div class="hero-metric slate">71.0%</div>
-                <div style="font-size:21px; font-weight:700; letter-spacing:-0.025em; color:var(--ink-primary);">반발·분리 공감 집중</div>
-                <p class="body-copy muted">논란 영상 전체 좋아요 1,847개 중 거부(728개)와 표기·차트 분리 요구(583개)가 차지한 비중. 반면 긍정 공감은 13.2%(243개)로 21.9%p 급락했다.</p>
+              <!-- Real Comment Evidence Card with Auto Anonymization Mask -->
+              <div class="zine-card" style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="card-kicker" style="margin:0;">실제 댓글 증거 · 대중의 인식</span>
+                  <span class="footnote">고관여 관찰 vs 일반 대중</span>
+                </div>
+                <div style="display:flex; justify-content:center;">
+                  <div class="comment-evidence-box">
+                    <img src="./comment1.png" alt="실제 수집 유튜브 댓글 캡처"
+                         onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./assets/comment1.png';}else{this.parentElement.innerHTML='<div class=&quot;missing-placeholder&quot; style=&quot;height:110px;&quot;>comment1.png 댓글 캡처 프레임<br/>(“근데 ai티가 너무 대놓고 나는데 ai인지 몰랐다는 반응이 많아서 신기하더라..” · 좋아요 67)</div>';}" />
+                    <div class="mask-avatar">익명</div>
+                    <div class="mask-handle">@익명 리스너 · 실제 수집 댓글</div>
+                  </div>
+                </div>
+                <p class="body-text" style="font-size:16px;">고관여자는 <strong>“AI 티가 대놓고 난다”</strong>고 보지만, 일반 대중은 <strong>“AI인지 몰랐다”</strong>며 노래 자체로 소비한다. 단, 모르고 들었기에 뒤늦게 알면 ‘속았다’는 역풍 위험이 내재한다.</p>
               </div>
-              <div class="bento">
-                <div class="bento-kicker blue">B그룹 · 완전 기계음 보컬로이드 (n=144)</div>
-                <div class="hero-metric blue">89.7%</div>
-                <div style="font-size:21px; font-weight:700; letter-spacing:-0.025em; color:var(--ink-primary);">긍정 공감 · 거부 0건</div>
-                <p class="body-copy muted">처음부터 기계 합성 보컬 캐릭터임을 내세운 보컬로이드 2편(Melt·마음탓)의 긍정 좋아요 비중(4,377개). 2026 플리 2편 좋아요율(2.43%·3.27%)도 보도(0.57%·0.79%)보다 높았다.</p>
+
+              <!-- Summary Sticker Card -->
+              <div class="zine-card soft-coral" style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:8px;">
+                <div style="display:flex; align-items:baseline; gap:14px;">
+                  <span class="hero-num" style="font-size:56px;">71.0%</span>
+                  <span class="font-jua" style="font-size:24px;">초기 베댓·여론 장악 비중</span>
+                </div>
+                <p class="body-text" style="font-size:16px;">부정 댓글 작성자는 소수(26.1%, 평론 채널 익평삼에 부정의 77.6% 집중)지만, 거부(39.4%)와 분리 요구(31.6%)가 좋아요 1,311/1,847개를 차지한다. 소수 고관여층의 공격 명분을 없애는 브랜딩이 필수다.</p>
               </div>
             </div>
           </div>
         </div>
         <div class="slide-footer">
-          <span class="footnote footnote-right">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
+          <span class="footnote">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 4: YOUTUBE REAL DATA 02 (1:10~1:35 · 25s)
+           SLIDE 4: YOUTUBE STEP 02-2 + TOGGLE (1:10~1:35 · 25s)
            ========================================================= -->
-      <section class="slide" data-slide="4" data-title="유튜브 실측 문제 제기 ② 거부감의 병목" data-time="25초 · 1:10~1:35">
+      <section class="slide" data-slide="4" data-title="유튜브 여론 ② 거부감의 뇌관과 보컬로이드 힌트" data-time="25초 · 1:10~1:35">
         <div class="slide-header">
           <div class="slide-header-text">
-            <div class="eyebrow">유튜브 실측 문제 제기 02 · 거부감의 병목</div>
-            <h2 class="headline">AI 음악 거부의 핵심 뇌관은 ‘기계음 품질’보다 ‘인간인 척 속였다는 기만감’이었다.</h2>
+            <div class="sticker-badge coral">STEP 02 · 거부감의 진짜 뇌관과 보컬로이드 힌트</div>
+            <h2 class="headline">비판층이 분노한 1순위는 <span class="hl-coral">‘기만감(18.3개)’</span> — 반면 완전 기계음 보컬로이드는 거부가 <span class="hl-sky">0건</span>이다.</h2>
           </div>
           <div class="seg-control" role="tablist" aria-label="슬라이드 4 보기 전환">
-            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-seg-group="s4" data-seg-target="s4-summary">공감 밀도 요약</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-seg-group="s4" data-seg-target="s4-table">8분류 전체표</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="true" data-seg-group="s4" data-seg-target="s4-summary">공감 밀도 &amp; 보컬로이드 대조</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-seg-group="s4" data-seg-target="s4-table">8분류 상세표</button>
           </div>
         </div>
         <div class="slide-body">
           <div class="seg-panel active" id="s4-summary">
             <div class="s4-grid">
-              <div class="bento" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <!-- Chart 2: Descending Mean Likes -->
+              <div class="zine-card" style="display:flex; flex-direction:column; justify-content:space-between;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span class="bento-kicker" style="margin:0; color:var(--ink-primary);">댓글 1건당 평균 좋아요 (개) · 값 순 내림차순 (A그룹 n=257)</span>
+                  <span style="font-weight:700; font-size:16px;">A그룹 반응별 댓글 1건당 평균 좋아요 (값 순 내림차순 · n=257)</span>
                   <span class="footnote">0~22개 축</span>
                 </div>
-                <svg class="svg-chart" viewBox="0 0 740 365" role="img" aria-label="세부 유형별 댓글당 평균 좋아요 수평 막대 차트">
-                  <!-- x=188 (0개) to x=628 (22개) -> 20px per unit -->
-                  <line x1="188" y1="18" x2="188" y2="315" stroke="#1D1D1F" stroke-width="1.3" />
-                  <line x1="288" y1="18" x2="288" y2="315" stroke="rgba(0,0,0,0.06)" />
-                  <line x1="388" y1="18" x2="388" y2="315" stroke="rgba(0,0,0,0.06)" />
-                  <line x1="488" y1="18" x2="488" y2="315" stroke="rgba(0,0,0,0.06)" />
-                  <line x1="588" y1="18" x2="588" y2="315" stroke="rgba(0,0,0,0.06)" />
-                  <text x="188" y="338" text-anchor="middle" font-size="13" fill="#86868B">0</text>
-                  <text x="288" y="338" text-anchor="middle" font-size="13" fill="#86868B">5</text>
-                  <text x="388" y="338" text-anchor="middle" font-size="13" fill="#86868B">10</text>
-                  <text x="488" y="338" text-anchor="middle" font-size="13" fill="#86868B">15</text>
-                  <text x="588" y="338" text-anchor="middle" font-size="13" fill="#86868B">20개</text>
-                  <text x="408" y="358" text-anchor="middle" font-size="12.5" font-weight="600" fill="#86868B">댓글 1건당 평균 좋아요 (개)</text>
+                <svg class="svg-chart" viewBox="0 0 720 350" role="img" aria-label="A그룹 반응별 댓글당 평균 좋아요 수평 막대 차트">
+                  <!-- x=180 (0) to x=620 (22) -> 20px per 1 -->
+                  <line x1="180" y1="16" x2="180" y2="296" stroke="#2D2624" stroke-width="2" />
+                  <line x1="280" y1="16" x2="280" y2="296" stroke="rgba(45,38,36,0.08)" />
+                  <line x1="380" y1="16" x2="380" y2="296" stroke="rgba(45,38,36,0.08)" />
+                  <line x1="480" y1="16" x2="480" y2="296" stroke="rgba(45,38,36,0.08)" />
+                  <line x1="580" y1="16" x2="580" y2="296" stroke="rgba(45,38,36,0.08)" />
+                  <text x="180" y="318" text-anchor="middle" font-size="13" fill="#7A6F6B">0</text>
+                  <text x="280" y="318" text-anchor="middle" font-size="13" fill="#7A6F6B">5</text>
+                  <text x="380" y="318" text-anchor="middle" font-size="13" fill="#7A6F6B">10</text>
+                  <text x="480" y="318" text-anchor="middle" font-size="13" fill="#7A6F6B">15</text>
+                  <text x="580" y="318" text-anchor="middle" font-size="13" fill="#7A6F6B">20개</text>
+                  <text x="400" y="340" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7A6F6B">댓글 1건당 평균 좋아요 (개)</text>
 
-                  <!-- 1. 기만·배신감: 18.3 -> 366px -->
-                  <text x="176" y="49" text-anchor="end" font-size="15.5" font-weight="700" fill="#0071E3">기만·배신감 거부</text>
-                  <rect class="bar-anim bar-anim-x" x="188" y="29" width="366" height="28" rx="6" fill="#0071E3" />
-                  <text x="564" y="49" font-size="14.5" font-weight="700" fill="#0071E3">18.3개 (중앙 7.0 | n=12)</text>
+                  <!-- 1. 기만·배신감: 18.3 (366px) -->
+                  <text x="168" y="45" text-anchor="end" font-size="15" font-weight="700" fill="#2D2624">기만·배신감 거부</text>
+                  <rect class="bar-anim bar-anim-x" x="180" y="25" width="366" height="28" rx="6" fill="#FF6B8B" stroke="#2D2624" stroke-width="2" />
+                  <text x="556" y="45" font-size="14" font-weight="700" fill="#2D2624">18.3개 (중앙 7.0 | n=12)</text>
 
-                  <!-- 2. 표기·차트 분리: 14.6 -> 292px -->
-                  <text x="176" y="109" text-anchor="end" font-size="15.5" font-weight="700" fill="#0071E3">표기·차트 분리 요구</text>
-                  <rect class="bar-anim bar-anim-x" x="188" y="89" width="292" height="28" rx="6" fill="#0071E3" />
-                  <text x="490" y="109" font-size="14.5" font-weight="700" fill="#0071E3">14.6개 (중앙 2.5 | n=40, 총 583)</text>
+                  <!-- 2. 표기·차트 분리: 14.6 (292px) -->
+                  <text x="168" y="102" text-anchor="end" font-size="15" font-weight="700" fill="#2D2624">표기·차트 분리 요구</text>
+                  <rect class="bar-anim bar-anim-x" x="180" y="82" width="292" height="28" rx="6" fill="#4FA3FF" stroke="#2D2624" stroke-width="2" />
+                  <text x="482" y="102" font-size="14" font-weight="700" fill="#2D2624">14.6개 (중앙 2.5 | n=40, 총 583)</text>
 
-                  <!-- 3. 음질·획일성: 10.1 -> 202px -->
-                  <text x="176" y="169" text-anchor="end" font-size="15.5" font-weight="600" fill="#1D1D1F">음질·획일성 거부</text>
-                  <rect class="bar-anim bar-anim-x" x="188" y="149" width="202" height="28" rx="6" fill="#3A3A3C" />
-                  <text x="400" y="169" font-size="14" font-weight="600" fill="#3A3A3C">10.1개 (중앙 4.0 | n=33)</text>
+                  <!-- 3. 음질·획일성: 10.1 (202px) -->
+                  <text x="168" y="159" text-anchor="end" font-size="15" font-weight="700" fill="#2D2624">음질·획일성 거부</text>
+                  <rect class="bar-anim bar-anim-x" x="180" y="139" width="202" height="28" rx="6" fill="#2D2624" stroke="#2D2624" stroke-width="2" />
+                  <text x="392" y="159" font-size="14" font-weight="700" fill="#2D2624">10.1개 (중앙 4.0 | n=33)</text>
 
-                  <!-- 4. 인간 영역·상실 위협: 8.0 -> 160px -->
-                  <text x="176" y="229" text-anchor="end" font-size="15.5" font-weight="600" fill="#1D1D1F">인간 영역·상실 위협</text>
-                  <rect class="bar-anim bar-anim-x" x="188" y="209" width="160" height="28" rx="6" fill="#86868B" />
-                  <text x="358" y="229" font-size="14" font-weight="600" fill="#86868B">8.0개 (중앙 3.0 | n=22)</text>
+                  <!-- 4. 인간 영역·상실 위협: 8.0 (160px) -->
+                  <text x="168" y="216" text-anchor="end" font-size="15" font-weight="700" fill="#7A6F6B">인간 영역·상실 위협</text>
+                  <rect class="bar-anim bar-anim-x" x="180" y="196" width="160" height="28" rx="6" fill="#7A6F6B" stroke="#2D2624" stroke-width="2" />
+                  <text x="350" y="216" font-size="14" font-weight="700" fill="#7A6F6B">8.0개 (중앙 3.0 | n=22)</text>
 
-                  <!-- 5. 긍정·수용 3유형: 2.5~2.9 -> avg 2.7 (54px) -->
-                  <text x="176" y="289" text-anchor="end" font-size="15.5" fill="#86868B">긍정·수용 3유형</text>
-                  <rect class="bar-anim bar-anim-x" x="188" y="269" width="54" height="28" rx="6" fill="#D2D2D7" />
-                  <text x="252" y="289" font-size="14" fill="#86868B">2.5~2.9개 (중앙 1.0~2.0 | n=90)</text>
+                  <!-- 5. 긍정·수용 3종: 2.5~2.9 (54px) -->
+                  <text x="168" y="273" text-anchor="end" font-size="15" font-weight="700" fill="#7A6F6B">긍정·수용 3종</text>
+                  <rect class="bar-anim bar-anim-x" x="180" y="253" width="54" height="28" rx="6" fill="#E6DFD5" stroke="#2D2624" stroke-width="2" />
+                  <text x="244" y="273" font-size="14" font-weight="700" fill="#7A6F6B">2.5~2.9개 (중앙 1.0~2.0 | n=90)</text>
                 </svg>
-                <span class="footnote">*댓글 데이터 특성상 고관여 이용자 편향 및 채널·시기 차이가 존재하며, 키워드 오탐 전수 수동 검수 후 교란변수를 통제한 A/B 실험 모델로 인과 검증을 연결함.</span>
+                <span class="footnote">*댓글 특성상 고관여 이용자 편향 및 채널·시기 차이가 존재하여, 키워드 오탐 전수 수동 검수 후 동일 음원 통제 A/B 실험 모델로 인과 검증을 연결함.</span>
               </div>
 
-              <div class="s4-quotes">
-                <div class="bento">
-                  <div class="bento-kicker blue">모호한 표기와 기만감 (익평삼 · 좋아요 110)</div>
-                  <p class="quote-body">“작사/프로듀싱을 본인이 했다고 말하니까 뭔가 ‘ai를 도구로 쓰고 이사람이 창작한것 같은’ 느낌을 받게 함.”</p>
-                  <div class="quote-source">기만·배신감 거부 유형: 전체 건수 4.7%(부정의 17.9%)이나 댓글당 공감 18.3개(중앙값 7.0)로 1위</div>
+              <div class="s4-right">
+                <div class="zine-card soft-sky">
+                  <span class="card-kicker sky">완전 기계음 보컬로이드 대조 (n=144 · 좋아요 4,880개)</span>
+                  <div style="display:flex; align-items:baseline; gap:14px;">
+                    <span class="hero-num" style="font-size:52px;">거부 0건</span>
+                    <span class="font-jua" style="font-size:24px;">긍정 공감 89.7%</span>
+                  </div>
+                  <p class="body-text" style="font-size:16px;">미쿠(Melt 134건)·GUMI(마음탓 10건)에서는 부정·제도 논쟁이 <strong>0건(0.0%)</strong>이었고 긍정 좋아요 4,377개(중앙값 3.0)가 쏟아졌다. 처음부터 독립 가상 캐릭터로 서면 기계음에도 열광한다.</p>
                 </div>
-                <div class="bento">
-                  <div class="bento-kicker slate">보컬로이드형 분리 해법 등장 (익평삼 · 좋아요 9)</div>
-                  <p class="quote-body">“보컬로이드인가? 이것도 그냥 따로 차트 나눠서 자기들끼리 경쟁시키지 않음? ... AI노래도 그렇게 나누면 괜찮지 않나”</p>
-                  <div class="quote-source">차트 구분 제안 베댓 좋아요 183개 · 제도·분리 요구 총 좋아요 583개(전체 1위)</div>
+
+                <div class="zine-card">
+                  <span class="card-kicker">실제 댓글 힌트 (익평삼)</span>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <p class="body-text" style="font-size:15.5px;"><strong>눈속임 반발 (좋아요 110):</strong> “작사/프로듀싱을 본인이 했다고 말하니까 인간이 창작한 것 같은 느낌을 받게 함.”</p>
+                    <p class="body-text" style="font-size:15.5px;"><strong>분리 해법 (좋아요 9 · 차트 구분 제안 183):</strong> “보컬로이드처럼 따로 차트 나눠 경쟁시키면 괜찮지 않나”</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1172,34 +1196,34 @@
 
           <!-- Panel 2: Full 8-category table -->
           <div class="seg-panel" id="s4-table">
-            <div class="table-card">
-              <table class="apple-table">
+            <div class="zine-card">
+              <table class="zine-table">
                 <thead>
                   <tr>
                     <th>세부 유형 (A그룹 n=257 · 평균 좋아요 내림차순)</th>
                     <th>대분류</th>
-                    <th class="num">비중 (건수)</th>
+                    <th class="num">비중 (빈도)</th>
                     <th class="num">총 좋아요</th>
                     <th class="num">중앙값</th>
                     <th class="num">평균 좋아요</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr class="emph">
-                    <td style="color:var(--apple-blue);">1. 기만·배신감 거부</td>
+                  <tr class="row-coral">
+                    <td>1. 기만·배신감 거부</td>
                     <td>부정·거부 (부정의 17.9%)</td>
                     <td class="num">4.7% (12건)</td>
                     <td class="num">220개</td>
                     <td class="num">7.0</td>
-                    <td class="num" style="color:var(--apple-blue);">18.3개</td>
+                    <td class="num">18.3개</td>
                   </tr>
-                  <tr class="emph">
-                    <td style="color:var(--apple-blue);">2. 제도·투명성(표기·분리) 요구</td>
+                  <tr class="row-sky">
+                    <td>2. 제도·투명성(표기·분리) 요구</td>
                     <td>조건부·분리 요구</td>
                     <td class="num">15.6% (40건)</td>
-                    <td class="num" style="color:var(--apple-blue);">583개</td>
+                    <td class="num">583개 (총량 1위)</td>
                     <td class="num">2.5</td>
-                    <td class="num" style="color:var(--apple-blue);">14.6개</td>
+                    <td class="num">14.6개</td>
                   </tr>
                   <tr>
                     <td>3. 음질·획일성 거부</td>
@@ -1255,77 +1279,101 @@
           </div>
         </div>
         <div class="slide-footer">
-          <span class="footnote footnote-right">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
+          <span class="footnote">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 5: CONTROLLED A/B DESIGN (1:35~2:00 · 25s)
+           SLIDE 5: STEP 03 + MINI PLAYER WAVEFORM (1:35~2:00 · 25s)
            ========================================================= -->
-      <section class="slide" data-slide="5" data-title="통제 A/B 테스트 모델 설계" data-time="25초 · 1:35~2:00">
+      <section class="slide" data-slide="5" data-title="통제 A/B 실험 설계 (총 N=30)" data-time="25초 · 1:35~2:00">
         <div class="slide-header">
           <div class="slide-header-text">
-            <div class="eyebrow">인과 검증 설계 · 통제 실험 모델 (N=30)</div>
-            <h2 class="headline">팬덤·장르 교란변수를 제거하고 ‘사전 고지’와 ‘기계음 톤’의 효과를 분리 설계했다.</h2>
+            <div class="sticker-badge mint">STEP 03 · 통제 A/B 실험 설계 (총 N=30)</div>
+            <h2 class="headline">대중에게 처음부터 AI·기계음임을 밝히면 호감도가 떨어질까? <span class="hl-sky">동일 음원</span>으로 검증했다.</h2>
           </div>
         </div>
         <div class="slide-body">
-          <div class="s5-top">
-            <div>
-              <div class="s5-top-item-title">고정 음원 (교란변수 완벽 통제)</div>
-              <div class="s5-top-item-val">AI로 생성한 동일한 30초 인디 팝 음원 1곡</div>
-              <p class="body-copy muted" style="font-size:15.5px;">멜로디·가사·반주 구성을 동일하게 고정해 곡 완성도 차이를 배제</p>
+          <!-- Cute Mini Audio Player Control Bar -->
+          <div class="s5-player">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:50%; background:var(--butter); border:2px solid var(--ink); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#2D2624"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </div>
+              <div style="flex:1;">
+                <div class="font-jua" style="font-size:18px;">0:30 Indie Pop</div>
+                <svg viewBox="0 0 180 28" width="180" height="28" aria-hidden="true">
+                  <rect x="2" y="10" width="6" height="8" rx="3" fill="#4FA3FF" />
+                  <rect x="14" y="4" width="6" height="20" rx="3" fill="#2D2624" />
+                  <rect x="26" y="8" width="6" height="12" rx="3" fill="#5CD6A8" />
+                  <rect x="38" y="2" width="6" height="24" rx="3" fill="#FF6B8B" />
+                  <rect x="50" y="7" width="6" height="14" rx="3" fill="#4FA3FF" />
+                  <rect x="62" y="4" width="6" height="20" rx="3" fill="#2D2624" />
+                  <rect x="74" y="9" width="6" height="10" rx="3" fill="#5CD6A8" />
+                  <rect x="86" y="3" width="6" height="22" rx="3" fill="#FF6B8B" />
+                  <rect x="98" y="6" width="6" height="16" rx="3" fill="#4FA3FF" />
+                  <rect x="110" y="10" width="6" height="8" rx="3" fill="#2D2624" />
+                  <rect x="122" y="4" width="6" height="20" rx="3" fill="#5CD6A8" />
+                  <rect x="134" y="8" width="6" height="12" rx="3" fill="#FF6B8B" />
+                  <rect x="146" y="5" width="6" height="18" rx="3" fill="#4FA3FF" />
+                  <rect x="158" y="9" width="6" height="10" rx="3" fill="#2D2624" />
+                </svg>
+              </div>
             </div>
             <div>
-              <div class="s5-top-item-title">표본 구성 (무작위 배정)</div>
-              <div class="s5-top-item-val">무작위 배정 설문 모델 (총 N=30, 그룹당 n=10 · 시뮬레이션 데이터)</div>
-              <p class="body-copy muted" style="font-size:15.5px;">기준선(blind)은 Group A 10명의 사후고지 전 1차 블라인드 청취 점수로 총 참여 인원은 A(10)+B-1(10)+B-2(10)=30명</p>
+              <div style="font-size:13px; font-weight:700; color:var(--taupe); margin-bottom:4px;">고정 음원 (멜로디·가사·반주 동일)</div>
+              <div style="font-size:17px; font-weight:700;">AI로 생성한 동일한 30초 인디 팝 음원 1곡</div>
+            </div>
+            <div>
+              <div style="font-size:13px; font-weight:700; color:var(--taupe); margin-bottom:4px;">표본 설계 (기준선 blind는 Group A 1차 평가)</div>
+              <div style="font-size:17px; font-weight:700;">무작위 배정 설문조사 (총 N=30, 그룹당 n=10 · 시뮬레이션)</div>
             </div>
           </div>
 
+          <!-- 3 Experimental Conditions -->
           <div class="s5-arms">
-            <div class="bento">
+            <div class="zine-card soft-coral">
               <div>
-                <div class="bento-kicker slate">Group A (n=10) · 은폐 후 발각</div>
-                <h3 class="s5-arm-title">사후고지 조건</h3>
-                <p class="body-copy">블라인드 청취(4.00점) 직후 <em>“AI 생성 곡입니다”</em>를 사후 고지하여, 인간 가수처럼 정체를 숨겼다가 뒤늦게 드러나는 상황을 모델링했다.</p>
+                <span class="card-kicker coral">Group A (n=10) · 사후고지</span>
+                <h3 class="font-jua" style="font-size:26px; margin-bottom:12px;">인간인 척 숨겼다 발각된 상황</h3>
+                <p class="body-text">아무 설명 없이 블라인드 청취(<strong>4.00점</strong>)를 진행한 직후 <em>“AI 생성 곡입니다”</em>를 사후 고지해 기대 불일치 반응을 측정했다.</p>
               </div>
-              <div class="footnote">검증 초점: 기대 불일치와 기만감 발생 여부</div>
+              <div class="footnote" style="font-weight:700; color:var(--ink);">검증 초점: 호의적이던 대중의 배신감 이탈 여부</div>
             </div>
 
-            <div class="bento">
+            <div class="zine-card soft-sky">
               <div>
-                <div class="bento-kicker blue">Group B-1 (n=10) · 정체성 투명 공개</div>
-                <h3 class="s5-arm-title">사전고지 + 일반 AI 보컬</h3>
-                <p class="body-copy">청취 전 <strong>[AI Virtual Vocal]</strong> 태그를 명확히 사전 고지해, 동일한 자연스러운 AI 보컬을 들을 때 호감도 유지 여부를 검증했다.</p>
+                <span class="card-kicker sky">Group B-1 (n=10) · 사전고지 일반 AI</span>
+                <h3 class="font-jua" style="font-size:26px; margin-bottom:12px;">투명한 사전 고지 효과</h3>
+                <p class="body-text">청취 전 <strong>[AI Virtual Vocal]</strong> 태그를 명확히 밝힌 상태에서 동일한 자연스러운 AI 보컬을 감상하도록 설계했다.</p>
               </div>
-              <div class="footnote">검증 초점: 사전 고지의 거부감 완화 효과</div>
+              <div class="footnote" style="font-weight:700; color:var(--ink);">검증 초점: 정체성 명시 시 대중 호감도 유지 여부</div>
             </div>
 
-            <div class="bento">
+            <div class="zine-card soft-mint">
               <div>
-                <div class="bento-kicker blue">Group B-2 (n=10) · 기계음 톤 조건</div>
-                <h3 class="s5-arm-title">사전고지 + 완전 기계 합성음</h3>
-                <p class="body-copy">사전 고지와 함께 <strong>누가 들어도 기계임을 알 수 있는 합성 보컬 톤</strong>을 적용해, 기계음 티가 나더라도 정체성만 투명하면 수용되는지 검증했다.</p>
+                <span class="card-kicker mint">Group B-2 (n=10) · 사전고지 기계음</span>
+                <h3 class="font-jua" style="font-size:26px; margin-bottom:12px;">보컬로이드형 기계음 수용성</h3>
+                <p class="body-text">청취 전 고지와 함께 <strong>누가 들어도 기계임을 알 수 있는 합성 보컬 톤</strong>을 적용해, 기계음 티가 나도 수용되는지 검증했다.</p>
               </div>
-              <div class="footnote">검증 초점: 기계음 감점 여부 (보컬로이드 원리)</div>
+              <div class="footnote" style="font-weight:700; color:var(--ink);">검증 초점: 기계음 톤의 감점 유무 확인</div>
             </div>
           </div>
-          <p class="footnote" style="margin-top:14px;">*본 실험 데이터는 유튜브 관찰에서 도출한 가설의 인과 구조를 검증하기 위해 기존 n=20 모형을 정수 인원(그룹당 n=10, 총 N=30) 기준으로 재구성한 통제 실험 시뮬레이션 결과임.</p>
+          <p class="footnote" style="margin-top:12px;">*기존 n=20 모형을 정수 인원(그룹당 n=10, 총 N=30) 기준으로 재구성한 통제 실험 시뮬레이션 데이터임.</p>
         </div>
         <div class="slide-footer">
-          <span class="footnote footnote-right">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
+          <span class="footnote">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 6: A/B RESULT 01 (2:00~2:35 · 35s)
+           SLIDE 6: STEP 04-1 + CHART 3 + STATS TOGGLE (2:00~2:35 · 35s)
            ========================================================= -->
-      <section class="slide" data-slide="6" data-title="실험 결과 ① 호감도와 저장 의향" data-time="35초 · 2:00~2:35">
+      <section class="slide" data-slide="6" data-title="실험 결과 ① 호감도 & 저장 의향" data-time="35초 · 2:00~2:35">
         <div class="slide-header">
           <div class="slide-header-text">
-            <div class="eyebrow">실험 결과 01 · 호감도와 저장 의향</div>
-            <h2 class="headline">사후고지는 2.30점으로 추락했지만, 사전고지는 기계음조차 3.80점을 유지했다.</h2>
+            <div class="sticker-badge sky">STEP 04 · 실험 결과 ① 호감도 &amp; 저장 의향</div>
+            <h2 class="headline">숨겼다 들키면 <span class="hl-coral">2.30점</span>으로 추락하지만, 미리 밝히면 기계음조차 <span class="hl-butter">3.80점</span>으로 사랑받는다.</h2>
           </div>
           <div class="seg-control" role="tablist" aria-label="슬라이드 6 보기 전환">
             <button type="button" class="seg-btn" role="tab" aria-selected="true" data-seg-group="s6" data-seg-target="s6-charts">차트 요약</button>
@@ -1335,32 +1383,30 @@
         <div class="slide-body">
           <div class="seg-panel active" id="s6-charts">
             <div class="s6-layout">
-              <div class="s6-charts-row">
-                <!-- Left Chart 3A: Preference Score -->
-                <div class="bento" style="display:flex; flex-direction:column; justify-content:space-between; padding:22px 26px;">
+              <div class="s6-charts">
+                <div class="zine-card" style="display:flex; flex-direction:column; justify-content:space-between; padding:20px 24px;">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="bento-kicker" style="margin:0; color:var(--ink-primary);">조건별 호감도 비교 (y축 0~5.5점 · 그룹당 n=10)</span>
-                    <span class="footnote">집단 순 배치</span>
+                    <span style="font-weight:700; font-size:15.5px;">평균 호감도 비교 (y축 0~5.5점 · 그룹당 n=10)</span>
+                    <span class="footnote">집단 순 정렬</span>
                   </div>
-                  <svg class="svg-chart" id="chart3-left" viewBox="0 0 720 340" role="img" aria-label="조건별 호감도 점수 막대 차트"></svg>
+                  <svg class="svg-chart" id="chart3-left" viewBox="0 0 720 335" role="img" aria-label="집단별 평균 호감도 막대 차트"></svg>
                 </div>
-                <!-- Right Chart 3B: Save Intent -->
-                <div class="bento" style="display:flex; flex-direction:column; justify-content:space-between; padding:22px 26px;">
+
+                <div class="zine-card" style="display:flex; flex-direction:column; justify-content:space-between; padding:20px 24px;">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="bento-kicker" style="margin:0; color:var(--ink-primary);">재생목록 저장 의향 (y축 0~85% · 각 n=10)</span>
-                    <span class="footnote">사전고지 시 3~3.5배</span>
+                    <span style="font-weight:700; font-size:15.5px;">재생목록 저장 의향 (y축 0~85% · 각 n=10)</span>
+                    <span class="footnote">저장 의향 3~3.5배</span>
                   </div>
-                  <svg class="svg-chart" id="chart3-right" viewBox="0 0 580 340" role="img" aria-label="조건별 재생목록 저장 의향 막대 차트"></svg>
+                  <svg class="svg-chart" id="chart3-right" viewBox="0 0 560 335" role="img" aria-label="집단별 재생목록 저장 의향 막대 차트"></svg>
                 </div>
               </div>
               <div class="s6-stat-bar" id="s6-stat-bar"></div>
             </div>
           </div>
 
-          <!-- Panel 2: Full Statistical Table -->
           <div class="seg-panel" id="s6-stats">
-            <div class="table-card">
-              <table class="apple-table">
+            <div class="zine-card">
+              <table class="zine-table">
                 <thead>
                   <tr>
                     <th>비교 쌍 (양측 검정 · 각 집단 n=10)</th>
@@ -1379,128 +1425,122 @@
           </div>
         </div>
         <div class="slide-footer">
-          <span class="footnote footnote-right">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
+          <span class="footnote">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 7: A/B RESULT 02 (2:35~3:05 · 30s)
+           SLIDE 7: STEP 04-2 + CHART 4 (2:35~3:05 · 30s)
            ========================================================= -->
-      <section class="slide" data-slide="7" data-title="실험 결과 ② 점수 분포와 감점 메커니즘" data-time="30초 · 2:35~3:05">
+      <section class="slide" data-slide="7" data-title="실험 결과 ② 점수 분포와 배신감" data-time="30초 · 2:35~3:05">
         <div class="slide-header">
           <div class="slide-header-text">
-            <div class="eyebrow">실험 결과 02 · 점수 분포와 감점 메커니즘</div>
-            <h2 class="headline">사후고지 거부층(60%)이 등을 돌린 결정적 이유는 ‘속은 기분(75.0%)’이었다.</h2>
+            <div class="sticker-badge coral">STEP 04 · 실험 결과 ② 점수 분포와 배신감</div>
+            <h2 class="headline">원래 호의적이던 청취자(80%)가 사후고지에 등 돌린 이유는 <span class="hl-coral">‘속은 기분(75.0%)’</span>이었다.</h2>
           </div>
         </div>
         <div class="slide-body">
           <div class="s7-grid">
-            <div class="bento" style="display:flex; flex-direction:column; justify-content:center; gap:24px;">
+            <div class="zine-card" style="display:flex; flex-direction:column; justify-content:center; gap:20px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="bento-kicker" style="margin:0; color:var(--ink-primary);">1점~5점 점수별 응답 인원 분포 (y축 0~5명 · 각 n=10)</span>
-                <div style="display:flex; gap:14px; font-size:13px; color:var(--ink-muted);">
-                  <span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#3A3A3C;margin-right:5px;"></i>A 사후고지</span>
-                  <span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#0071E3;margin-right:5px;"></i>B-1 사전 AI</span>
-                  <span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#66A9EE;margin-right:5px;"></i>B-2 사전 기계음</span>
+                <span style="font-weight:700; font-size:16px;">1점~5점 점수별 응답 인원 분포 (y축 0~5명 · 각 n=10)</span>
+                <div style="display:flex; gap:12px; font-size:13px; font-weight:600; color:var(--taupe);">
+                  <span><i style="display:inline-block;width:10px;height:10px;border:1.5px solid var(--ink);background:var(--coral);border-radius:3px;margin-right:4px;"></i>A 사후고지</span>
+                  <span><i style="display:inline-block;width:10px;height:10px;border:1.5px solid var(--ink);background:var(--sky);border-radius:3px;margin-right:4px;"></i>B-1 사전 AI</span>
+                  <span><i style="display:inline-block;width:10px;height:10px;border:1.5px solid var(--ink);background:var(--mint);border-radius:3px;margin-right:4px;"></i>B-2 사전 기계음</span>
                 </div>
               </div>
-              <svg class="svg-chart" id="chart4" viewBox="0 0 740 375" role="img" aria-label="1점부터 5점까지 조건별 응답 인원 분포 막대 차트"></svg>
+              <svg class="svg-chart" id="chart4" viewBox="0 0 720 365" role="img" aria-label="1점부터 5점까지 조건별 응답 인원 분포 막대 차트"></svg>
             </div>
 
             <div class="s7-right">
-              <div class="bento">
-                <div class="bento-kicker slate">감점 사유 1위 · 사후고지 감점자 8명 중 6명</div>
+              <div class="zine-card soft-coral">
+                <span class="card-kicker coral">사후고지 감점자 8명 중 6명 선택</span>
                 <div style="display:flex; align-items:baseline; gap:14px;">
-                  <span class="hero-metric slate">75.0%</span>
-                  <span style="font-size:22px; font-weight:700; color:var(--ink-muted);">(6 / 8명)</span>
+                  <span class="hero-num">75.0%</span>
+                  <span class="font-jua" style="font-size:24px; color:var(--taupe);">(6 / 8명)</span>
                 </div>
-                <p class="body-copy muted">사후고지 직후 감점자의 75.0%가 <strong>‘속은 기분 · 기대 불일치’</strong>를 선택했다. 블라인드 4~5점 호감층은 80%에서 20%로 붕괴하고, 1~2점 거부층은 10%에서 60%로 급증했다.</p>
+                <p class="body-text">사후고지 후 점수를 깎은 8명 중 6명이 <strong>‘속은 기분 · 기대 불일치’</strong>를 선택했다. 블라인드 4~5점 호감층은 80%에서 20%로 급감하고 전·후 대응 검정도 유의했다(t(9)=4.64, p=0.0012).</p>
               </div>
-              <div class="bento">
-                <div class="bento-kicker blue">정체성 사전 명시 효과 · B-1 &amp; B-2</div>
+
+              <div class="zine-card soft-sky">
+                <span class="card-kicker sky">정체성 사전 명시 효과 (B-1 · B-2)</span>
                 <div style="display:flex; align-items:baseline; gap:14px;">
-                  <span class="hero-metric blue">거부 단 10%</span>
-                  <span style="font-size:22px; font-weight:700; color:var(--ink-muted);">(1 / 10명)</span>
+                  <span class="hero-num">1점 거부 0명</span>
                 </div>
-                <p class="body-copy muted">청취 전 정체성을 밝히자 일반 AI 보컬(B-1)과 완전 기계음(B-2) 모두 <strong>1점 응답자가 0명</strong>이었고, 4~5점 호감층이 60~70%로 안정적으로 유지되었다.</p>
+                <p class="body-text">미리 정체성을 밝힌 <strong>B-1(70% 호감)</strong>과 <strong>B-2(60% 호감)</strong>는 모두 1점 응답자가 0명이었고, 1~2점 거부층도 단 10%(1명)뿐이었다.</p>
               </div>
             </div>
           </div>
         </div>
         <div class="slide-footer">
-          <span class="footnote footnote-right">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
+          <span class="footnote">*보도: 채널A(2026.11.30) | 댓글: YouTube 한국어 정제 실측(n=401) | 실험: 무작위 배정 설문 시뮬레이션 모델(총 N=30, 그룹당 n=10)</span>
         </div>
       </section>
 
       <!-- =========================================================
-           SLIDE 8: FINAL CONCLUSION (3:05~3:30 · 25s)
+           SLIDE 8: FINAL STRATEGY BEFORE/AFTER (3:05~3:30 · 25s)
            ========================================================= -->
-      <section class="slide theme-dark" data-slide="8" data-title="최종 결론: 독립 페르소나 전면 배치" data-time="25초 · 3:05~3:30">
+      <section class="slide" data-slide="8" data-title="최종 결론: 독립 페르소나 전면 배치" data-time="25초 · 3:05~3:30">
         <div class="slide-header">
           <div class="slide-header-text">
-            <div class="eyebrow">최종 결론 · 크리에이터 브랜딩 전략</div>
-            <h2 class="headline" style="color:var(--ink-dark);">인간 가수 무대 편승 대신, 보컬로이드형 독립 캐릭터·페르소나 프로필을 전면에 배치하라.</h2>
+            <div class="sticker-badge mint">FINAL STRATEGY · 크리에이터 액션 플랜</div>
+            <h2 class="headline">인간 가수 무대 편승 대신, <span class="hl-sky">보컬로이드형 독립 캐릭터·페르소나 프로필</span>을 전면에 배치하라!</h2>
           </div>
         </div>
-        <div class="slide-body" style="justify-content:space-between; gap:22px;">
-          <div class="s8-grid" style="flex:1; min-height:0;">
-            <div class="bento-dark" style="display:flex; flex-direction:column; justify-content:space-between;">
-              <div>
-                <div class="s8-card-head">
-                  <span class="s8-tag">BEFORE</span>
-                  <span style="font-size:14px; color:var(--ink-dark-muted);">기존 회피적 운영</span>
+        <div class="slide-body" style="justify-content:space-between;">
+          <div class="s8-grid">
+            <!-- Before Jacket -->
+            <div class="jacket-card">
+              <div class="jacket-head coral">
+                <span class="font-jua" style="font-size:22px;">BEFORE · 회피적 운영</span>
+                <span class="card-kicker coral" style="margin:0;">인간 무대 편승</span>
+              </div>
+              <div class="jacket-body">
+                <div>
+                  <h3 class="font-jua" style="font-size:28px; margin-bottom:14px;">인간 가수 무대 편승 · 모호한 은폐</h3>
+                  <p class="body-text">실존 가수처럼 모호한 썸네일과 프로필로 인간 가수 차트·감성 플레이리스트에 은근슬쩍 편승한다.</p>
                 </div>
-                <h3 class="s8-card-title">인간 가수 무대 편승 · 정체성 은폐</h3>
-                <div class="s8-rows">
-                  <div>
-                    <div class="s8-row-label">운영 방식</div>
-                    <p class="s8-row-text">실존 싱어송라이터처럼 모호한 프로필·썸네일로 포장해 인간 가수 차트·감성 플레이리스트에 편승</p>
-                  </div>
-                  <div>
-                    <div class="s8-row-label">청취자 반응</div>
-                    <p class="s8-row-text" style="color:var(--ink-dark-muted);">뒤늦은 AI 인지 순간 <strong style="color:var(--ink-dark);">기만감 폭발(감점 사유 75.0%) · 호감도 2.30점 추락 · 저장 의향 20% 이탈</strong></p>
-                  </div>
+                <div class="zine-card soft-coral" style="padding:18px 22px; box-shadow:none;">
+                  <div style="font-size:13.5px; font-weight:700; margin-bottom:6px;">예상 결과</div>
+                  <p class="body-text" style="font-size:16.5px;">고관여 비평층의 <strong>베댓 집중포화(공감 71.0%)</strong>와 더불어 일반 대중마저 뒤늦게 알고 <strong>배신감으로 이탈(2.30점 · 저장 20%)</strong>한다.</p>
                 </div>
               </div>
-              <div style="font-size:14px; color:var(--ink-dark-muted); padding-top:16px; border-top:1px solid var(--border-dark);">논란 댓글 공감의 71.0%가 거부·분리 요구에 집중</div>
             </div>
 
-            <div class="bento-dark blue-emphasis" style="display:flex; flex-direction:column; justify-content:space-between;">
-              <div>
-                <div class="s8-card-head">
-                  <span class="s8-tag blue">AFTER</span>
-                  <span style="font-size:14px; color:var(--blue-dark);">권장 브랜딩 전략</span>
+            <!-- After Jacket -->
+            <div class="jacket-card">
+              <div class="jacket-head sky">
+                <span class="font-jua" style="font-size:22px;">AFTER · 권장 전략</span>
+                <span class="sticker-badge" style="margin:0; font-size:14px; padding:4px 12px;">추천 페르소나</span>
+              </div>
+              <div class="jacket-body">
+                <div>
+                  <h3 class="font-jua" style="font-size:28px; margin-bottom:14px;">보컬로이드형 독립 캐릭터 · 페르소나 전면 배치</h3>
+                  <p class="body-text">인간 가수 흉내를 버리고 <strong>고유 버추얼 캐릭터 일러스트·세계관 프로필 + [AI Virtual Vocal] 태그</strong>를 채널·썸네일 전면에 배치한다.</p>
                 </div>
-                <h3 class="s8-card-title">보컬로이드형 독립 캐릭터 · 페르소나 전면 배치</h3>
-                <div class="s8-rows">
-                  <div>
-                    <div class="s8-row-label blue">운영 방식</div>
-                    <p class="s8-row-text">인간 가수 흉내를 버리고 <strong>고유 버추얼 캐릭터 아바타·세계관 프로필</strong>과 <strong>[AI Virtual Vocal] 태그</strong>를 채널·썸네일·아티스트 소개 첫머리에 전면 배치</p>
-                  </div>
-                  <div>
-                    <div class="s8-row-label blue">청취자 반응</div>
-                    <p class="s8-row-text">기대 불일치 해소(보컬로이드 부정 0건 원리) · <strong>기계음 보컬조차 3.80~3.90점 호감도 및 저장 의향 60~70% 확보</strong></p>
-                  </div>
+                <div class="zine-card soft-sky" style="padding:18px 22px; box-shadow:none;">
+                  <div style="font-size:13.5px; font-weight:700; margin-bottom:6px;">예상 결과</div>
+                  <p class="body-text" style="font-size:16.5px;">전문가·비평층의 <strong>공격 명분 차단(보컬로이드 부정 0건 원리)</strong> + 일반 대중의 <strong>‘좋으면 그만’ 호감(3.80~3.90점, 저장 60~70%) 온전히 흡수!</strong></p>
                 </div>
               </div>
-              <div style="font-size:14px; color:var(--blue-dark); padding-top:16px; border-top:1px solid var(--border-dark);">사후고지 대비 통계적으로 유의한 호감도 회복 (p &lt; 0.01)</div>
             </div>
           </div>
 
-          <div class="s8-closing">
-            기계 티를 지워 인간인 척 숨기는 후보정보다 강력한 전략은, 처음부터 독립된 버추얼 아티스트로 당당히 서는 것이다.
+          <div class="s8-ending">
+            기계 티를 지워 인간인 척 숨기는 후보정보다 강력한 무기는, 첫 1초 만에 매력적인 독립 버추얼 아티스트로 서는 것이다.
           </div>
         </div>
         <div class="slide-footer">
-          <span class="footnote" style="color:var(--ink-dark-muted);">질의응답 대기 · 단축키 N으로 발표자 노트 및 예상 Q&amp;A 확인</span>
+          <span class="footnote">질의응답 대기 · 단축키 N으로 발표자 노트(210초 타임라인 &amp; Q&amp;A) 확인</span>
         </div>
       </section>
 
       <!-- Progress Bar -->
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
-      <!-- Bottom-Right Mini Control Dock -->
-      <div class="control-dock" id="control-dock">
+      <!-- Capsule Control Dock -->
+      <div class="control-dock">
         <span class="dock-item" id="slide-indicator">01 / 08</span>
         <span class="dock-sep"></span>
         <button type="button" class="dock-btn" id="timer-btn" title="3분 30초 타이머 시작/일시정지 (더블클릭 초기화)">03:30</button>
@@ -1518,16 +1558,16 @@
           <p class="notes-script" id="notes-script"></p>
         </div>
         <div class="notes-qa">
-          <div class="notes-meta" style="margin-bottom:2px;">예상 Q&amp;A 방어</div>
-          <div class="notes-q" id="notes-q"></div>
-          <div class="notes-a" id="notes-a"></div>
+          <div style="font-size:13px; font-weight:700; color:var(--taupe);">예상 Q&amp;A 방어</div>
+          <div style="font-size:15.5px; font-weight:700;" id="notes-q"></div>
+          <div style="font-size:15px; line-height:1.5;" id="notes-a"></div>
         </div>
       </aside>
 
       <!-- Overview Grid Modal (O) -->
       <div class="overview-modal" id="overview-modal" aria-hidden="true">
-        <div class="overview-header">
-          <span style="font-size:22px; font-weight:700; letter-spacing:-0.03em;">전체 8장 슬라이드 개요 (클릭하여 이동 · ESC 닫기)</span>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="font-jua" style="font-size:26px;">전체 8장 슬라이드 개요 (클릭하여 이동 · ESC 닫기)</span>
           <button type="button" class="notes-close" style="position:static;" id="overview-close">닫기 (O)</button>
         </div>
         <div class="overview-grid" id="overview-grid"></div>
@@ -1539,7 +1579,7 @@
   <script>
     (() => {
       // =========================================================
-      // 1. RAW SURVEY ARRAYS & DIRECT STATISTICAL ENGINE
+      // 1. RAW ARRAYS & DIRECT STATISTICAL COMPUTATIONS (ddof=1)
       // =========================================================
       const SURVEY_RAW = {
         blind: [2, 3, 4, 4, 4, 4, 4, 5, 5, 5],
@@ -1551,141 +1591,81 @@
         saveIntentPct: { group_A: 20, group_B1: 70, group_B2: 60 }
       };
 
-      const calcMean = (arr) => arr.reduce((s, v) => s + v, 0) / arr.length;
-      const calcMedian = (arr) => {
-        const s = [...arr].sort((a, b) => a - b);
-        const mid = Math.floor(s.length / 2);
-        return s.length % 2 !== 0 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+      const calcMean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+      const calcMedian = (a) => {
+        const s = [...a].sort((x, y) => x - y);
+        const m = Math.floor(s.length / 2);
+        return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
       };
-      const calcSD = (arr) => {
-        const m = calcMean(arr);
-        return Math.sqrt(arr.reduce((s, v) => s + (v - m) ** 2, 0) / (arr.length - 1));
+      const calcSD = (a) => {
+        const m = calcMean(a);
+        return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1));
       };
-      const calcDist = (arr) => [1, 2, 3, 4, 5].map((score) => arr.filter((v) => v === score).length);
+      const calcDist = (a) => [1, 2, 3, 4, 5].map((sc) => a.filter((v) => v === sc).length);
 
-      // Log-gamma & regularized incomplete beta for exact two-tailed t-distribution p-value
       function lnGamma(z) {
-        const g = 7;
-        const p = [
-          0.99999999999980993, 676.5203681218851, -1259.1392167224028,
-          771.32342877765313, -176.61502916214059, 12.507343278686905,
-          -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
-        ];
+        const p = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
         if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lnGamma(1 - z);
         z -= 1;
         let x = p[0];
-        for (let i = 1; i < g + 2; i++) x += p[i] / (z + i);
-        const t = z + g + 0.5;
+        for (let i = 1; i < 9; i++) x += p[i] / (z + i);
+        const t = z + 7.5;
         return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
       }
-
       function betacf(a, b, x) {
-        const maxIt = 200;
-        const eps = 3e-12;
-        const fpMin = 1e-30;
-        let qab = a + b, qap = a + 1, qam = a - 1;
-        let c = 1, d = 1 - qab * x / qap;
-        if (Math.abs(d) < fpMin) d = fpMin;
+        let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+        if (Math.abs(d) < 1e-30) d = 1e-30;
         d = 1 / d;
         let h = d;
-        for (let m = 1; m <= maxIt; m++) {
-          let m2 = 2 * m;
-          let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
-          d = 1 + aa * d; if (Math.abs(d) < fpMin) d = fpMin;
-          c = 1 + aa / c; if (Math.abs(c) < fpMin) c = fpMin;
+        for (let m = 1; m <= 200; m++) {
+          let m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+          d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30;
+          c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30;
           d = 1 / d; h *= d * c;
           aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
-          d = 1 + aa * d; if (Math.abs(d) < fpMin) d = fpMin;
-          c = 1 + aa / c; if (Math.abs(c) < fpMin) c = fpMin;
+          d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30;
+          c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30;
           d = 1 / d;
           const del = d * c;
           h *= del;
-          if (Math.abs(del - 1) < eps) break;
+          if (Math.abs(del - 1) < 3e-12) break;
         }
         return h;
       }
-
-      function betainc(a, b, x) {
-        if (x <= 0) return 0;
-        if (x >= 1) return 1;
+      function tTwoTailP(tAbs, df) {
+        const x = df / (df + tAbs * tAbs);
+        const a = df / 2, b = 0.5;
         const bt = Math.exp(lnGamma(a + b) - lnGamma(a) - lnGamma(b) + a * Math.log(x) + b * Math.log(1 - x));
         if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
         return 1 - bt * betacf(b, a, 1 - x) / b;
       }
 
-      function tTwoTailP(tAbs, df) {
-        const x = df / (df + tAbs * tAbs);
-        return betainc(df / 2, 0.5, x);
-      }
-
       function indepTests(a, b) {
-        const ma = calcMean(a), mb = calcMean(b);
-        const sa = calcSD(a), sb = calcSD(b);
-        const na = a.length, nb = b.length;
-        const df = na + nb - 2;
+        const ma = calcMean(a), mb = calcMean(b), sa = calcSD(a), sb = calcSD(b), na = a.length, nb = b.length, df = na + nb - 2;
         const sp = Math.sqrt(((na - 1) * sa * sa + (nb - 1) * sb * sb) / df);
         const tStud = Math.abs(ma - mb) / (sp * Math.sqrt(1 / na + 1 / nb));
         const pStud = tTwoTailP(tStud, df);
-        const seWelch = Math.sqrt((sa * sa) / na + (sb * sb) / nb);
-        const tWelch = Math.abs(ma - mb) / seWelch;
-        const dfWelch = ((sa * sa / na + sb * sb / nb) ** 2) / (((sa * sa / na) ** 2) / (na - 1) + ((sb * sb / nb) ** 2) / (nb - 1));
-        const pWelch = tTwoTailP(tWelch, dfWelch);
+        const tWelch = Math.abs(ma - mb) / Math.sqrt((sa * sa) / na + (sb * sb) / nb);
+        const dfW = ((sa * sa / na + sb * sb / nb) ** 2) / (((sa * sa / na) ** 2) / (na - 1) + ((sb * sb / nb) ** 2) / (nb - 1));
+        const pWelch = tTwoTailP(tWelch, dfW);
         const d = Math.abs(ma - mb) / sp;
         return { diff: ma - mb, tStud, df, pStud, pWelch, d };
       }
-
       function pairedTest(a, b) {
         const diffs = a.map((v, i) => v - b[i]);
-        const m = calcMean(diffs);
-        const s = calcSD(diffs);
-        const df = diffs.length - 1;
+        const m = calcMean(diffs), s = calcSD(diffs), df = diffs.length - 1;
         const t = Math.abs(m) / (s / Math.sqrt(diffs.length));
-        const p = tTwoTailP(t, df);
-        return { diff: m, t, df, p };
+        return { diff: m, t, df, p: tTwoTailP(t, df) };
       }
 
       const blindMean = calcMean(SURVEY_RAW.blind);
       const blindSD = calcSD(SURVEY_RAW.blind);
-
       const STATS = {
-        blind: {
-          label: '블라인드 기준선',
-          mean: blindMean,
-          median: calcMedian(SURVEY_RAW.blind),
-          sd: blindSD,
-          z: 0,
-          dist: calcDist(SURVEY_RAW.blind),
-          n: SURVEY_RAW.blind.length
-        },
-        group_A: {
-          label: '사후고지(A)',
-          mean: calcMean(SURVEY_RAW.group_A),
-          median: calcMedian(SURVEY_RAW.group_A),
-          sd: calcSD(SURVEY_RAW.group_A),
-          z: (calcMean(SURVEY_RAW.group_A) - blindMean) / blindSD,
-          dist: calcDist(SURVEY_RAW.group_A),
-          n: SURVEY_RAW.group_A.length
-        },
-        group_B1: {
-          label: '사전고지 AI(B-1)',
-          mean: calcMean(SURVEY_RAW.group_B1),
-          median: calcMedian(SURVEY_RAW.group_B1),
-          sd: calcSD(SURVEY_RAW.group_B1),
-          z: (calcMean(SURVEY_RAW.group_B1) - blindMean) / blindSD,
-          dist: calcDist(SURVEY_RAW.group_B1),
-          n: SURVEY_RAW.group_B1.length
-        },
-        group_B2: {
-          label: '사전고지 기계음(B-2)',
-          mean: calcMean(SURVEY_RAW.group_B2),
-          median: calcMedian(SURVEY_RAW.group_B2),
-          sd: calcSD(SURVEY_RAW.group_B2),
-          z: (calcMean(SURVEY_RAW.group_B2) - blindMean) / blindSD,
-          dist: calcDist(SURVEY_RAW.group_B2),
-          n: SURVEY_RAW.group_B2.length
-        }
+        blind: { mean: blindMean, median: calcMedian(SURVEY_RAW.blind), sd: blindSD, z: 0, dist: calcDist(SURVEY_RAW.blind), n: SURVEY_RAW.blind.length },
+        group_A: { mean: calcMean(SURVEY_RAW.group_A), median: calcMedian(SURVEY_RAW.group_A), sd: calcSD(SURVEY_RAW.group_A), z: (calcMean(SURVEY_RAW.group_A) - blindMean) / blindSD, dist: calcDist(SURVEY_RAW.group_A), n: SURVEY_RAW.group_A.length },
+        group_B1: { mean: calcMean(SURVEY_RAW.group_B1), median: calcMedian(SURVEY_RAW.group_B1), sd: calcSD(SURVEY_RAW.group_B1), z: (calcMean(SURVEY_RAW.group_B1) - blindMean) / blindSD, dist: calcDist(SURVEY_RAW.group_B1), n: SURVEY_RAW.group_B1.length },
+        group_B2: { mean: calcMean(SURVEY_RAW.group_B2), median: calcMedian(SURVEY_RAW.group_B2), sd: calcSD(SURVEY_RAW.group_B2), z: (calcMean(SURVEY_RAW.group_B2) - blindMean) / blindSD, dist: calcDist(SURVEY_RAW.group_B2), n: SURVEY_RAW.group_B2.length }
       };
-
       const TESTS = {
         B1_vs_A: { ...indepTests(SURVEY_RAW.group_B1, SURVEY_RAW.group_A), uText: 'U = 15.5 (p = 0.0085)', label: 'B-1(사전 AI) vs A(사후고지)' },
         B2_vs_A: { ...indepTests(SURVEY_RAW.group_B2, SURVEY_RAW.group_A), uText: 'U = 17.5 (p = 0.0134)', label: 'B-2(사전 기계음) vs A(사후고지)' },
@@ -1697,149 +1677,119 @@
       };
 
       // =========================================================
-      // 2. RENDER CHART 3 (SLIDE 6) & CHART 4 (SLIDE 7) FROM ARRAYS
+      // 2. RENDER CHART 3 & CHART 4 FROM JS ARRAYS
       // =========================================================
-      function renderChart3Left() {
-        const svg = document.getElementById('chart3-left');
-        const y0 = 248, yTop = 28; // 0 to 5.5 -> scale 40px per 1.0 point
-        const scale = (y0 - yTop) / 5.5;
+      function renderChart3() {
+        const svgL = document.getElementById('chart3-left');
+        const y0 = 246, yTop = 26, scaleL = (y0 - yTop) / 5.5;
         const groups = [
-          { key: 'blind', title: '블라인드 기준선', color: '#D2D2D7', textColor: '#1D1D1F', subZ: '기준선' },
-          { key: 'group_A', title: '사후고지(A)', color: '#3A3A3C', textColor: '#3A3A3C', subZ: `z=${STATS.group_A.z.toFixed(2)}` },
-          { key: 'group_B1', title: '사전고지 AI(B-1)', color: '#0071E3', textColor: '#0071E3', subZ: `z=${STATS.group_B1.z.toFixed(2)}` },
-          { key: 'group_B2', title: '사전고지 기계음(B-2)', color: '#0071E3', textColor: '#0071E3', subZ: `z=${STATS.group_B2.z.toFixed(2)}` }
+          { key: 'blind', title: '블라인드(기준)', color: '#E6DFD5', subZ: '기준선' },
+          { key: 'group_A', title: '사후고지 A', color: '#FF6B8B', subZ: `z=${STATS.group_A.z.toFixed(2)}` },
+          { key: 'group_B1', title: '사전고지 B-1', color: '#4FA3FF', subZ: `z=${STATS.group_B1.z.toFixed(2)}` },
+          { key: 'group_B2', title: '기계음 B-2', color: '#5CD6A8', subZ: `z=${STATS.group_B2.z.toFixed(2)}` }
         ];
-
-        let html = `<line x1="68" y1="${y0}" x2="695" y2="${y0}" stroke="#1D1D1F" stroke-width="1.3" />`;
-        [0, 1, 2, 3, 4, 5].forEach((tick) => {
-          const y = y0 - tick * scale;
-          if (tick > 0) html += `<line x1="68" y1="${y}" x2="695" y2="${y}" stroke="rgba(0,0,0,0.06)" />`;
-          html += `<text x="58" y="${y + 4}" text-anchor="end" font-size="12.5" fill="#86868B">${tick}점</text>`;
+        let htmlL = `<line x1="68" y1="${y0}" x2="695" y2="${y0}" stroke="#2D2624" stroke-width="2" />`;
+        [0, 1, 2, 3, 4, 5].forEach((t) => {
+          const y = y0 - t * scaleL;
+          if (t > 0) htmlL += `<line x1="68" y1="${y}" x2="695" y2="${y}" stroke="rgba(45,38,36,0.08)" />`;
+          htmlL += `<text x="58" y="${y + 4}" text-anchor="end" font-size="12.5" fill="#7A6F6B">${t}점</text>`;
         });
-        html += `<text x="18" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="#86868B" transform="rotate(-90 18 138)">평균 호감도 (점)</text>`;
-
+        htmlL += `<text x="20" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7A6F6B" transform="rotate(-90 20 136)">평균 호감도 (점)</text>`;
         groups.forEach((g, idx) => {
-          const st = STATS[g.key];
-          const cx = 148 + idx * 155;
-          const h = st.mean * scale;
-          const y = y0 - h;
-          html += `
-            <rect class="bar-anim bar-anim-y" x="${cx - 34}" y="${y.toFixed(1)}" width="68" height="${h.toFixed(1)}" rx="6" fill="${g.color}" />
-            <text x="${cx}" y="${(y - 10).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="700" fill="${g.textColor}">${st.mean.toFixed(2)}점</text>
-            <text x="${cx}" y="274" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D1D1F">${g.title}</text>
-            <text x="${cx}" y="294" text-anchor="middle" font-size="12" fill="#86868B">중앙 ${st.median.toFixed(2)} · SD ${st.sd.toFixed(2)}</text>
-            <text x="${cx}" y="312" text-anchor="middle" font-size="12" fill="#86868B">${g.subZ} · n=${st.n}</text>
+          const st = STATS[g.key], cx = 148 + idx * 155, h = st.mean * scaleL, y = y0 - h;
+          htmlL += `
+            <rect class="bar-anim bar-anim-y" x="${cx - 34}" y="${y.toFixed(1)}" width="68" height="${h.toFixed(1)}" rx="6" fill="${g.color}" stroke="#2D2624" stroke-width="2" />
+            <text x="${cx}" y="${(y - 10).toFixed(1)}" text-anchor="middle" font-family="Jua, sans-serif" font-size="20" fill="#2D2624">${st.mean.toFixed(2)}점</text>
+            <text x="${cx}" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="#2D2624">${g.title}</text>
+            <text x="${cx}" y="292" text-anchor="middle" font-size="12" fill="#7A6F6B">중앙 ${st.median.toFixed(2)} · SD ${st.sd.toFixed(2)}</text>
+            <text x="${cx}" y="310" text-anchor="middle" font-size="12" fill="#7A6F6B">${g.subZ} · n=${st.n}</text>
           `;
         });
-        svg.innerHTML = html;
-      }
+        svgL.innerHTML = htmlL;
 
-      function renderChart3Right() {
-        const svg = document.getElementById('chart3-right');
-        const y0 = 248, yTop = 28; // 0 to 85%
-        const scale = (y0 - yTop) / 85;
+        const svgR = document.getElementById('chart3-right');
+        const scaleR = (y0 - yTop) / 85;
         const bars = [
-          { title: '사후고지(A)', pct: SURVEY_RAW.saveIntentPct.group_A, count: '2/10명', color: '#3A3A3C', textColor: '#3A3A3C' },
-          { title: '사전고지 AI(B-1)', pct: SURVEY_RAW.saveIntentPct.group_B1, count: '7/10명', color: '#0071E3', textColor: '#0071E3' },
-          { title: '사전고지 기계음(B-2)', pct: SURVEY_RAW.saveIntentPct.group_B2, count: '6/10명', color: '#0071E3', textColor: '#0071E3' }
+          { title: '사후고지 A', pct: SURVEY_RAW.saveIntentPct.group_A, count: '2/10명', color: '#FF6B8B' },
+          { title: '사전고지 B-1', pct: SURVEY_RAW.saveIntentPct.group_B1, count: '7/10명', color: '#4FA3FF' },
+          { title: '기계음 B-2', pct: SURVEY_RAW.saveIntentPct.group_B2, count: '6/10명', color: '#5CD6A8' }
         ];
-
-        let html = `<line x1="68" y1="${y0}" x2="555" y2="${y0}" stroke="#1D1D1F" stroke-width="1.3" />`;
-        [0, 20, 40, 60, 80].forEach((tick) => {
-          const y = y0 - tick * scale;
-          if (tick > 0) html += `<line x1="68" y1="${y}" x2="555" y2="${y}" stroke="rgba(0,0,0,0.06)" />`;
-          html += `<text x="58" y="${y + 4}" text-anchor="end" font-size="12.5" fill="#86868B">${tick}%</text>`;
+        let htmlR = `<line x1="68" y1="${y0}" x2="535" y2="${y0}" stroke="#2D2624" stroke-width="2" />`;
+        [0, 20, 40, 60, 80].forEach((t) => {
+          const y = y0 - t * scaleR;
+          if (t > 0) htmlR += `<line x1="68" y1="${y}" x2="535" y2="${y}" stroke="rgba(45,38,36,0.08)" />`;
+          htmlR += `<text x="58" y="${y + 4}" text-anchor="end" font-size="12.5" fill="#7A6F6B">${t}%</text>`;
         });
-        html += `<text x="18" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="#86868B" transform="rotate(-90 18 138)">저장 의향 비율 (%)</text>`;
-
+        htmlR += `<text x="20" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7A6F6B" transform="rotate(-90 20 136)">저장 의향 (%)</text>`;
         bars.forEach((b, idx) => {
-          const cx = 152 + idx * 165;
-          const h = b.pct * scale;
-          const y = y0 - h;
-          html += `
-            <rect class="bar-anim bar-anim-y" x="${cx - 34}" y="${y.toFixed(1)}" width="68" height="${h.toFixed(1)}" rx="6" fill="${b.color}" />
-            <text x="${cx}" y="${(y - 10).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="700" fill="${b.textColor}">${b.pct}%</text>
-            <text x="${cx}" y="274" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D1D1F">${b.title}</text>
-            <text x="${cx}" y="294" text-anchor="middle" font-size="12" fill="#86868B">${b.count} · n=10</text>
+          const cx = 148 + idx * 158, h = b.pct * scaleR, y = y0 - h;
+          htmlR += `
+            <rect class="bar-anim bar-anim-y" x="${cx - 34}" y="${y.toFixed(1)}" width="68" height="${h.toFixed(1)}" rx="6" fill="${b.color}" stroke="#2D2624" stroke-width="2" />
+            <text x="${cx}" y="${(y - 10).toFixed(1)}" text-anchor="middle" font-family="Jua, sans-serif" font-size="20" fill="#2D2624">${b.pct}%</text>
+            <text x="${cx}" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="#2D2624">${b.title}</text>
+            <text x="${cx}" y="292" text-anchor="middle" font-size="12" fill="#7A6F6B">${b.count} · n=10</text>
           `;
         });
-        svg.innerHTML = html;
-      }
+        svgR.innerHTML = htmlR;
 
-      function renderSlide6Stats() {
-        const bar = document.getElementById('s6-stat-bar');
-        const b1a = TESTS.B1_vs_A, b2a = TESTS.B2_vs_A, b1b2 = TESTS.B1_vs_B2, bb2 = TESTS.Blind_vs_B2, pba = TESTS.Paired_Blind_A;
-        bar.innerHTML = `
-          <div><strong style="color:var(--apple-blue);">사전 vs 사후 뚜렷한 우위 (df=18)</strong> · B-1 vs A: t(18)=${b1a.tStud.toFixed(2)}, p=${b1a.pStud.toFixed(4)} (d=${b1a.d.toFixed(2)}) · B-2 vs A: t(18)=${b2a.tStud.toFixed(2)}, p=${b2a.pStud.toFixed(4)} (d=${b2a.d.toFixed(2)}) <span style="color:var(--ink-muted);">(비모수 U검정 모두 p &lt; 0.05 유의)</span></div>
-          <div><strong style="color:var(--ink-primary);">기계음 감점 효과 없음</strong> · B-1 vs B-2: t(18)=${b1b2.tStud.toFixed(2)}, p=${b1b2.pStud.toFixed(4)} · 블라인드 vs B-2: t(18)=${bb2.tStud.toFixed(2)}, p=${bb2.pStud.toFixed(4)} <span style="color:var(--ink-muted);">(전·후 대응 참고: t(9)=${pba.t.toFixed(2)}, p=${pba.p.toFixed(4)})</span></div>
+        const b1a = TESTS.B1_vs_A, b2a = TESTS.B2_vs_A, b1b2 = TESTS.B1_vs_B2, bb2 = TESTS.Blind_vs_B2;
+        document.getElementById('s6-stat-bar').innerHTML = `
+          <div><strong>사전 vs 사후 유의차 확증 (df=18)</strong> · B-1 vs A: t(18)=${b1a.tStud.toFixed(2)}, p=${b1a.pStud.toFixed(4)} (d=${b1a.d.toFixed(2)}) · B-2 vs A: t(18)=${b2a.tStud.toFixed(2)}, p=${b2a.pStud.toFixed(4)} (d=${b2a.d.toFixed(2)})</div>
+          <div><strong>밝히면 블라인드와 차이 없음</strong> · B-1 vs B-2: p=${b1b2.pStud.toFixed(4)} · 블라인드(${STATS.blind.mean.toFixed(2)}) vs B-2(${STATS.group_B2.mean.toFixed(2)}): t(18)=${bb2.tStud.toFixed(2)}, p=${bb2.pStud.toFixed(4)}</div>
         `;
 
-        const rows = [
-          TESTS.B1_vs_A,
-          TESTS.B2_vs_A,
-          TESTS.B1_vs_B2,
-          TESTS.Blind_vs_B1,
-          TESTS.Blind_vs_B2
-        ];
-        document.getElementById('s6-stats-tbody').innerHTML = rows.map((r, idx) => `
-          <tr class="${idx < 2 ? 'emph' : ''}">
+        const rows = [TESTS.B1_vs_A, TESTS.B2_vs_A, TESTS.B1_vs_B2, TESTS.Blind_vs_B1, TESTS.Blind_vs_B2];
+        document.getElementById('s6-stats-tbody').innerHTML = rows.map((r, i) => `
+          <tr class="${i < 2 ? 'row-sky' : ''}">
             <td>${r.label}</td>
             <td class="num">${r.diff >= 0 ? '+' : ''}${r.diff.toFixed(2)}점</td>
             <td class="num">t(${r.df}) = ${r.tStud.toFixed(2)}</td>
-            <td class="num" style="color:${r.pStud < 0.01 ? 'var(--apple-blue)' : 'var(--ink-muted)'};">${r.pStud.toFixed(4)}${r.pStud < 0.01 ? ' (p < 0.01)' : ''}</td>
+            <td class="num">${r.pStud.toFixed(4)}${r.pStud < 0.01 ? ' (p < 0.01)' : ''}</td>
             <td class="num">${r.pWelch.toFixed(4)}</td>
             <td class="num">${r.d.toFixed(2)}</td>
             <td class="num">${r.uText}</td>
           </tr>
         `).join('');
 
+        const pba = TESTS.Paired_Blind_A, iba = TESTS.Indep_Blind_A;
         document.getElementById('s6-paired-note').textContent =
-          `[참고] 블라인드(${STATS.blind.mean.toFixed(2)}) vs A(${STATS.group_A.mean.toFixed(2)}) 전·후 비교: 개인 대응 매핑 적용 시 대응표본 t(${pba.df}) = ${pba.t.toFixed(2)}, p = ${pba.p.toFixed(4)} (독립 참고 t(${TESTS.Indep_Blind_A.df}) = ${TESTS.Indep_Blind_A.tStud.toFixed(2)}, p = ${TESTS.Indep_Blind_A.pStud.toFixed(4)})`;
+          `[참고] 블라인드(${STATS.blind.mean.toFixed(2)}) vs A(${STATS.group_A.mean.toFixed(2)}) 전·후 비교: 대응 매핑 적용 시 대응표본 t(${pba.df}) = ${pba.t.toFixed(2)}, p = ${pba.p.toFixed(4)} (독립 참고 t(${iba.df}) = ${iba.tStud.toFixed(2)}, p = ${iba.pStud.toFixed(4)})`;
       }
 
       function renderChart4() {
         const svg = document.getElementById('chart4');
-        const y0 = 305, yTop = 35; // 0 to 5명 -> 54px per 1 person
-        const scale = (y0 - yTop) / 5;
+        const y0 = 296, yTop = 31, scale = (y0 - yTop) / 5;
         const series = [
-          { dist: STATS.group_A.dist, color: '#3A3A3C', offset: -26 },
-          { dist: STATS.group_B1.dist, color: '#0071E3', offset: 0 },
-          { dist: STATS.group_B2.dist, color: '#66A9EE', offset: 26 }
+          { dist: STATS.group_A.dist, color: '#FF6B8B', offset: -26 },
+          { dist: STATS.group_B1.dist, color: '#4FA3FF', offset: 0 },
+          { dist: STATS.group_B2.dist, color: '#5CD6A8', offset: 26 }
         ];
-
-        let html = `<line x1="68" y1="${y0}" x2="710" y2="${y0}" stroke="#1D1D1F" stroke-width="1.3" />`;
-        [0, 1, 2, 3, 4, 5].forEach((tick) => {
-          const y = y0 - tick * scale;
-          if (tick > 0) html += `<line x1="68" y1="${y}" x2="710" y2="${y}" stroke="rgba(0,0,0,0.06)" />`;
-          html += `<text x="58" y="${y + 4}" text-anchor="end" font-size="13" fill="#86868B">${tick}명</text>`;
+        let html = `<line x1="68" y1="${y0}" x2="690" y2="${y0}" stroke="#2D2624" stroke-width="2" />`;
+        [0, 1, 2, 3, 4, 5].forEach((t) => {
+          const y = y0 - t * scale;
+          if (t > 0) html += `<line x1="68" y1="${y}" x2="690" y2="${y}" stroke="rgba(45,38,36,0.08)" />`;
+          html += `<text x="58" y="${y + 4}" text-anchor="end" font-size="13" fill="#7A6F6B">${t}명</text>`;
         });
-        html += `<text x="18" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#86868B" transform="rotate(-90 18 170)">응답 인원 (명)</text>`;
-        html += `<text x="390" y="362" text-anchor="middle" font-size="13" font-weight="600" fill="#86868B">평가 점수 (1~5점 리커트 척도 · 집단별 각 n=10)</text>`;
-
-        [1, 2, 3, 4, 5].forEach((score, i) => {
-          const cx = 136 + i * 127;
+        html += `<text x="20" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#7A6F6B" transform="rotate(-90 20 164)">응답 인원 (명)</text>`;
+        html += `<text x="380" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#7A6F6B">평가 점수 (1~5점 · 집단별 각 n=10)</text>`;
+        [1, 2, 3, 4, 5].forEach((sc, i) => {
+          const cx = 136 + i * 122;
           series.forEach((sr) => {
-            const cnt = sr.dist[i];
-            const h = cnt * scale;
-            const y = y0 - h;
-            const bx = cx + sr.offset - 11;
+            const cnt = sr.dist[i], h = cnt * scale, y = y0 - h, bx = cx + sr.offset - 11;
             if (cnt > 0) {
-              html += `<rect class="bar-anim bar-anim-y" x="${bx}" y="${y.toFixed(1)}" width="22" height="${h.toFixed(1)}" rx="4" fill="${sr.color}" />`;
-              html += `<text x="${bx + 11}" y="${(y - 7).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${sr.color}">${cnt}</text>`;
+              html += `<rect class="bar-anim bar-anim-y" x="${bx}" y="${y.toFixed(1)}" width="22" height="${h.toFixed(1)}" rx="4" fill="${sr.color}" stroke="#2D2624" stroke-width="1.8" />`;
+              html += `<text x="${bx + 11}" y="${(y - 7).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2D2624">${cnt}</text>`;
             } else {
-              html += `<rect x="${bx}" y="${y0 - 2}" width="22" height="2" fill="#D2D2D7" />`;
-              html += `<text x="${bx + 11}" y="${y0 - 8}" text-anchor="middle" font-size="11.5" fill="#86868B">0</text>`;
+              html += `<rect x="${bx}" y="${y0 - 2}" width="22" height="2" fill="#7A6F6B" />`;
+              html += `<text x="${bx + 11}" y="${y0 - 8}" text-anchor="middle" font-size="11.5" fill="#7A6F6B">0</text>`;
             }
           });
-          html += `<text x="${cx}" y="332" text-anchor="middle" font-size="15" font-weight="700" fill="#1D1D1F">${score}점</text>`;
+          html += `<text x="${cx}" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="#2D2624">${sc}점</text>`;
         });
-
         svg.innerHTML = html;
       }
 
-      renderChart3Left();
-      renderChart3Right();
-      renderSlide6Stats();
+      renderChart3();
       renderChart4();
 
       // =========================================================
@@ -1848,51 +1798,51 @@
       const NOTES = {
         1: {
           meta: "[목표 시간: 15초 | 누적 0:15] · 표지",
-          script: "AI 음악이 왜 거센 반발을 부르는지, 유튜브 댓글 401건 실측과 통제 A/B 실험 모델 30명 데이터로 검증했습니다. 오늘 발표에서는 인간 무대 편승을 멈추고 독립 페르소나를 전면에 세우는 해법을 제안하겠습니다.",
-          q: "Q. 이 연구는 실제 청취 데이터와 통제 실험을 어떻게 연결하나요?",
-          a: "A. 유튜브 실측 댓글 401건에서 갈등 원인의 단서를 포착하고, 동일한 30초 AI 음원 1곡을 활용한 A/B 시뮬레이션 모델(N=30)로 사전 고지 효과를 인과 검증했습니다."
+          script: "일반 대중은 노래가 좋으면 AI 음악도 편견 없이 듣는데, 왜 유독 악플과 논란이 거셀까요? 오늘 발표에서는 유튜브 401건과 통제 실험 30명 데이터로 그 역설을 풀고 독립 페르소나 해법을 제안하겠습니다.",
+          q: "Q. 왜 기존 연구와 달리 대중과 고관여 소수의 반응을 구분해서 보나요?",
+          a: "A. 실제 댓글 데이터에서 일반 대중의 ‘좋으면 그만(35.0%)’ 소비와 소수 고관여층의 여론 장악(좋아요 71.0%)이 정반대 방향으로 작동했기 때문입니다."
         },
         2: {
-          meta: "[목표 시간: 25초 | 누적 0:40] · 1단계 현실 충돌",
-          script: "최근 AI 음원이 멜론과 인기가요 1위에 오르자, 인간 가수들과 같은 무대에서 경쟁하는 방식에 반발이 터졌습니다. 그렇다면 대중은 기계음 자체를 싫어하는 걸까요, 아니면 정체를 숨긴 채 인간 무대에 섞이는 방식을 거부하는 걸까요?",
-          q: "Q. 보도 사례가 단일 사건에 치우친 것은 아닌가요?",
-          a: "A. 1단계 보도 사례는 현상의 출발점일 뿐이며, 이어지는 2단계에서 유튜브 영상 5편의 댓글 401건으로 여론 패턴을 교차 확인했습니다."
+          meta: "[목표 시간: 25초 | 누적 0:40] · 1단계 문제 인식",
+          script: "AI 곡이 대중의 선택으로 지상파 음악방송 1위까지 올랐지만, 정작 현장 가수와 평론 진영에서는 거센 반발이 터졌습니다. 그렇다면 대중은 좋다고 소비하는데 왜 논란은 계속 커지는 걸까요?",
+          q: "Q. 대중이 스트리밍 1위로 올렸다면 별도 브랜딩 전략이 없어도 괜찮은 것 아닌가요?",
+          a: "A. 대중도 모르고 들을 때는 호의적이지만, 인간 무대 편승 구조가 드러나는 순간 소수의 비난과 대중의 배신감이 맞물려 치명적인 역풍을 맞습니다."
         },
         3: {
-          meta: "[목표 시간: 30초 | 누적 1:10] · 2단계 유튜브 대조 ①",
-          script: "유튜브 댓글 401건을 대조해 보니 결과가 극명했습니다. AI 논란 영상에서는 좋아요 공감의 71%가 거부와 분리 요구에 쏠렸지만, 처음부터 기계 보컬임을 내세운 보컬로이드 영상은 거부가 단 0건이고 긍정 공감이 89.7%였습니다.",
-          q: "Q. 보컬로이드는 인간 프로듀서가 만든 악기인데 AI 음악과 직접 비교할 수 있나요?",
-          a: "A. 구조적 차이는 존재하지만, ‘기계 합성 보컬이라도 독립된 캐릭터와 영역으로 전면 분리하면 대중이 기꺼이 호감을 보낸다’는 수용 메커니즘의 선례로 활용했습니다."
+          meta: "[목표 시간: 30초 | 누적 1:10] · 2단계 유튜브 실측 ①",
+          script: "유튜브 댓글을 보면 일반 대중은 원래 노래만 좋으면 듣는 주류 35.0%이고 실제 댓글에서도 AI인지 몰랐다는 반응이 많습니다. 하지만 부정 소수 26.1%와 분리 요구가 베댓 공감 71.0%를 장악해 논란을 키웁니다.",
+          q: "Q. 소수 고관여층의 반발만 신경 써야 한다면, 정체를 밝혔을 때 일반 대중까지 떨어져 나가지 않나요?",
+          a: "A. 일반 대중은 원래 노래만 좋으면 듣는 주류(35.0%, 블라인드 4.00점)이며, 사전고지 실험에서도 B-1 3.90점·B-2 3.80점으로 호감도가 그대로 유지되었습니다."
         },
         4: {
-          meta: "[목표 시간: 25초 | 누적 1:35] · 2단계 유튜브 대조 ②",
-          script: "세부 유형을 쪼개면 댓글당 평균 좋아요 1위는 음질 불만이 아니라 평균 18.3개를 받은 기만·배신감이었습니다. 실제 댓글에서도 인간 창작인 척하는 불투명함에 반발하며 보컬로이드처럼 차트를 분리하자는 요구가 가장 큰 공감을 얻었습니다.",
-          q: "Q. 보컬로이드 대조군은 팬덤·시기 차이 때문에 직접 비교하기 어렵지 않나요?",
-          a: "A. 맞습니다. 댓글 데이터에는 채널·시기와 고관여 편향이라는 교란변수가 존재하므로, 이를 제거하기 위해 다음 슬라이드의 통제 A/B 실험 모델로 검증을 이어갔습니다."
+          meta: "[목표 시간: 25초 | 누적 1:35] · 2단계 유튜브 실측 ②",
+          script: "비판층이 가장 분노한 1순위는 음질이 아니라 평균 18.3개 공감을 얻은 기만·배신감이었습니다. 반면 처음부터 완전 기계음 캐릭터로 나선 보컬로이드는 거부가 단 0건이고 긍정 공감이 89.7%였습니다.",
+          q: "Q. 보컬로이드는 인간 프로듀서 악기인데 AI 음악과 같은 선상에서 비교할 수 있나요?",
+          a: "A. 제작 방식의 차이는 있지만, ‘기계 합성음이라도 독립 가상 캐릭터와 차트로 분명히 분리하면 거부감 없이 열광한다’는 수용 원리의 선례로 활용했습니다."
         },
         5: {
           meta: "[목표 시간: 25초 | 누적 2:00] · 3단계 통제 실험 설계",
-          script: "유튜브 댓글의 팬덤과 장르 차이를 통제하기 위해 동일한 30초 AI 인디 팝 1곡으로 총 30명 규모의 A/B 설문 모델을 설계했습니다. 사후고지 A, 사전고지 일반 보컬 B-1, 사전고지 완전 기계음 B-2로 효과를 분리했습니다.",
-          q: "Q. 그룹당 n=10(총 N=30) 소표본 시뮬레이션 모델의 통계적 검정력을 신뢰할 수 있나요?",
-          a: "A. 소표본 한계를 감안해 모수 검정(Student t, Welch t)뿐 아니라 비모수 검정(Mann-Whitney U = 15.5 / 17.5, p < 0.05)과 효과 크기(Cohen's d = 1.48 / 1.37)까지 교차 검증했습니다."
+          script: "대중에게 처음부터 AI나 기계음임을 밝혀도 호감이 유지되는지 검증하려 동일 30초 인디 팝 음원으로 총 30명 설문 모델을 설계했습니다. 사후고지 A, 사전고지 일반 B-1, 사전고지 기계음 B-2를 비교했습니다.",
+          q: "Q. 그룹당 n=10(총 N=30) 시뮬레이션 표본으로 통계적 결론을 내릴 수 있나요?",
+          a: "A. 소표본 한계를 고려해 모수 t-검정뿐 아니라 비모수 Mann-Whitney U 검정(p < 0.05)과 효과 크기(Cohen's d = 1.48, 1.37)까지 교차 검증했습니다."
         },
         6: {
           meta: "[목표 시간: 35초 | 누적 2:35] · 4단계 실험 결과 ①",
-          script: "실험 결과, 블라인드에서 4.00점이던 호감도가 사후에 AI임을 밝히자 2.30점으로 급락했습니다. 반면 청취 전 정체성을 명시하면 일반 AI는 3.90점, 완전 기계음조차 3.80점을 유지했고 저장 의향도 최대 3.5배 높았습니다.",
-          q: "Q. 기계음 조건(B-2)과 일반 AI(B-1) 사이의 차이는 통계적으로 의미가 없었나요?",
-          a: "A. 네, B-1과 B-2 간 차이는 t(18)=0.22, p=0.8279(U=53.0, p=0.8435)로 유의차가 없었으며, 블라인드 대비해서도 p=0.6565로 기계음 감점 효과가 나타나지 않았습니다."
+          script: "결과는 뚜렷했습니다. 모르고 들을 땐 4.00점이던 호감도가 사후에 AI임을 밝히자 2.30점으로 추락했지만, 미리 정체성을 밝히면 일반 AI는 3.90점, 완전 기계음조차 3.80점을 유지해 블라인드와 차이가 없었습니다.",
+          q: "Q. 사전고지 기계음(B-2)이 블라인드(4.00점)보다 0.20점 낮은 것은 유의미한 하락 아닌가요?",
+          a: "A. 통계 검정 결과 블라인드와 B-2 차이는 t(18)=0.45, p=0.6565(U=56.0, p=0.6616)로 유의한 차이가 전혀 없었으며 저장 의향도 60%로 높았습니다."
         },
         7: {
           meta: "[목표 시간: 30초 | 누적 3:05] · 4단계 실험 결과 ②",
-          script: "점수 분포를 보면 사후고지는 1~2점 거부가 60%로 치솟았고, 감점자 8명 중 6명인 75%가 속은 기분을 이유로 꼽았습니다. 반대로 정체성을 먼저 밝히자 B-1과 B-2 모두 1점 응답자가 0명으로 줄고 거부가 10%에 그쳤습니다.",
-          q: "Q. 사후고지 감점은 단순히 AI에 대한 막연한 반감 때문 아닌가요?",
-          a: "A. 같은 AI 곡을 사전고지한 B-1·B-2에서는 거부가 10%(1점 0명)에 불과했으므로, 반발의 결정적 방아쇠는 ‘사후 발각에 따른 기대 불일치’입니다."
+          script: "원래 호의적이던 청취자 80%가 사후고지에서 등 돌린 이유는 감점자의 75.0%가 꼽은 ‘속은 기분’ 때문이었습니다. 반면 정체성을 미리 밝힌 B-1과 B-2에서는 1점 극단적 거부가 단 0명이었습니다.",
+          q: "Q. 대중은 AI가 싫은 게 아니라 단순히 뒤늦은 고지에만 반응한 건가요?",
+          a: "A. 네, 같은 AI 음원이라도 사후 발각 시에는 60%가 거부(1~2점)한 반면, 사전 명시 시에는 거부가 10%에 그쳐 고지 시점이 결정적 변수로 확인되었습니다."
         },
         8: {
           meta: "[목표 시간: 25초 | 누적 3:30] · 5단계 최종 결론",
-          script: "결론입니다. 인간 가수인 척 프로필을 숨기고 차트에 편승하면 기만감과 이탈을 피할 수 없습니다. 처음부터 보컬로이드처럼 독립된 버추얼 캐릭터와 AI 태그를 전면에 세울 때 비로소 높은 호감과 저장 의향을 얻을 수 있습니다.",
-          q: "Q. 발표 핵심 전략을 실무 채널에 바로 적용한다면 가장 먼저 바꿀 요소는 무엇인가요?",
-          a: "A. 채널 아바타·아티스트 소개 첫머리에 고유 버추얼 페르소나와 [AI Virtual Vocal] 태그를 명시해, 청취 전 기대치를 선제적으로 정렬하는 것입니다."
+          script: "정리하면 일반 대중은 원래 노래가 좋으면 듣는 주류이므로, 인간 무대에 편승해 고관여층 악플과 대중 배신감을 자초할 필요가 없습니다. 독립 캐릭터와 AI 태그를 전면에 세우면 대중 호감과 비평 방어를 동시에 잡습니다.",
+          q: "Q. 독립 페르소나를 전면에 배치할 때 가장 경계해야 할 실수는 무엇인가요?",
+          a: "A. 프로필과 썸네일은 모호하게 인간처럼 두고 본문 끝에만 작게 AI를 표기하는 방식이며, 첫 1초 만에 독립 버추얼 아티스트임이 드러나야 합니다."
         }
       };
 
@@ -1916,14 +1866,13 @@
       window.addEventListener('resize', resizeStage);
       resizeStage();
 
-      // Overview Grid (8 cards in 4x2)
       slides.forEach((slide, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'overview-card' + (slide.classList.contains('theme-dark') ? ' dark-thumb' : '');
+        btn.className = 'overview-card';
         btn.innerHTML = `
-          <span style="font-size:12px; font-weight:700; color:${slide.classList.contains('theme-dark') ? 'var(--blue-dark)' : 'var(--apple-blue)'};">${String(idx + 1).padStart(2, '0')} · ${slide.dataset.time}</span>
-          <span style="font-size:16px; font-weight:700; letter-spacing:-0.025em; line-height:1.3;">${slide.dataset.title}</span>
+          <span style="font-size:12.5px; font-weight:700; color:var(--taupe);">${String(idx + 1).padStart(2, '0')} · ${slide.dataset.time}</span>
+          <span class="font-jua" style="font-size:17px; line-height:1.3;">${slide.dataset.title}</span>
         `;
         btn.addEventListener('click', () => { goTo(idx); toggleOverview(false); });
         overviewGrid.appendChild(btn);
@@ -1933,13 +1882,9 @@
         const next = Math.max(0, Math.min(total - 1, idx));
         slides[current].classList.remove('active');
         current = next;
-        const active = slides[current];
-        active.classList.add('active');
-
-        stage.classList.toggle('is-dark', active.classList.contains('theme-dark'));
+        slides[current].classList.add('active');
         indicator.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
         progressFill.style.width = `${((current + 1) / total) * 100}%`;
-
         Array.from(overviewGrid.children).forEach((c, i) => c.classList.toggle('current', i === current));
 
         const n = NOTES[current + 1];
@@ -1966,59 +1911,38 @@
         else document.exitFullscreen?.().catch(() => {});
       }
 
-      // Segmented Controls
       document.querySelectorAll('.seg-btn').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const group = btn.dataset.segGroup;
           const targetId = btn.dataset.segTarget;
-          document.querySelectorAll(`.seg-btn[data-seg-group="${group}"]`).forEach((b) => {
-            b.setAttribute('aria-selected', String(b === btn));
-          });
-          btn.closest('.slide').querySelectorAll('.seg-panel').forEach((p) => {
-            p.classList.toggle('active', p.id === targetId);
-          });
+          document.querySelectorAll(`.seg-btn[data-seg-group="${group}"]`).forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          btn.closest('.slide').querySelectorAll('.seg-panel').forEach((p) => p.classList.toggle('active', p.id === targetId));
         });
       });
 
-      // 3m 30s (210s) Presentation Timer
       const timerBtn = document.getElementById('timer-btn');
-      let remaining = 210;
-      let timerId = null;
+      let remaining = 210, timerId = null;
       function renderTimer() {
         const abs = Math.abs(remaining);
-        const m = String(Math.floor(abs / 60)).padStart(2, '0');
-        const s = String(abs % 60).padStart(2, '0');
-        timerBtn.textContent = (remaining < 0 ? '-' : '') + `${m}:${s}`;
+        timerBtn.textContent = (remaining < 0 ? '-' : '') + `${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
       }
       timerBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (timerId) {
-          clearInterval(timerId);
-          timerId = null;
-        } else {
-          timerId = setInterval(() => {
-            remaining -= 1;
-            renderTimer();
-          }, 1000);
-        }
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        else { timerId = setInterval(() => { remaining -= 1; renderTimer(); }, 1000); }
       });
       timerBtn.addEventListener('dblclick', (e) => {
         e.stopPropagation();
-        clearInterval(timerId);
-        timerId = null;
-        remaining = 210;
-        renderTimer();
+        clearInterval(timerId); timerId = null; remaining = 210; renderTimer();
       });
 
-      // Dock Buttons
       document.getElementById('btn-notes').addEventListener('click', (e) => { e.stopPropagation(); toggleNotes(); });
       document.getElementById('notes-close').addEventListener('click', (e) => { e.stopPropagation(); toggleNotes(false); });
       document.getElementById('btn-overview').addEventListener('click', (e) => { e.stopPropagation(); toggleOverview(); });
       document.getElementById('overview-close').addEventListener('click', (e) => { e.stopPropagation(); toggleOverview(false); });
       document.getElementById('btn-fullscreen').addEventListener('click', (e) => { e.stopPropagation(); toggleFullscreen(); });
 
-      // Click left/right edges to advance
       stage.addEventListener('click', (e) => {
         if (overviewModal.classList.contains('open')) return;
         if (e.target.closest('button, a, .seg-control, .control-dock, .notes-drawer')) return;
@@ -2028,7 +1952,6 @@
         else if (relX > 0.78) goTo(current + 1);
       });
 
-      // Keyboard
       window.addEventListener('keydown', (e) => {
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
         const k = e.key;
@@ -2041,26 +1964,19 @@
         if (k.toLowerCase() === 'o') { e.preventDefault(); toggleOverview(); return; }
         if (k.toLowerCase() === 'f') { e.preventDefault(); toggleFullscreen(); return; }
         if (overviewModal.classList.contains('open')) return;
-
         if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); goTo(current + 1); }
         else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); goTo(current - 1); }
         else if (k === 'Home') { e.preventDefault(); goTo(0); }
         else if (k === 'End') { e.preventDefault(); goTo(total - 1); }
       });
 
-      // Touch swipe
       let tx = null, ty = null;
-      stage.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
-      }, { passive: true });
+      stage.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
       stage.addEventListener('touchend', (e) => {
         if (tx === null || e.changedTouches.length !== 1) return;
-        const dx = e.changedTouches[0].clientX - tx;
-        const dy = e.changedTouches[0].clientY - ty;
+        const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
         tx = ty = null;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          goTo(dx < 0 ? current + 1 : current - 1);
-        }
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) goTo(dx < 0 ? current + 1 : current - 1);
       }, { passive: true });
 
       goTo(0);
